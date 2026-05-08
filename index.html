@@ -225,7 +225,7 @@
 
     .card-header {
       background: var(--navy);
-      padding: 20px 20px 18px;
+      padding: 20px 105px 18px 20px;
       position: relative;
     }
 
@@ -355,6 +355,23 @@
     /* card-actions always pushed to bottom */
     .card-actions {
       margin-top: auto;
+    }
+
+    /* Option number pill over photo */
+    .option-pill {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(13, 33, 55, 0.82);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      padding: 4px 12px;
+      border-radius: 100px;
+      backdrop-filter: blur(4px);
+      pointer-events: none;
     }
 
     /* ── GROUP CHAT CTA ── */
@@ -544,7 +561,10 @@
 
     <!-- 1. Heather's Cottage -->
     <div class="card" id="card-h">
-      <img class="card-photo" src="https://a0.muscache.com/im/pictures/miso/Hosting-33245821/original/45994de6-17ba-4d65-8e19-ad1834ed0516.jpeg?im_w=720" alt="Heather's Cottage">
+      <div style="position:relative;">
+        <img class="card-photo" src="https://a0.muscache.com/im/pictures/miso/Hosting-33245821/original/45994de6-17ba-4d65-8e19-ad1834ed0516.jpeg?im_w=720" alt="Heather's Cottage">
+        <span class="option-pill">Option 1</span>
+      </div>
       <div class="card-header">
         <div class="card-badges">
           <span class="badge badge-red">Best value</span>
@@ -581,7 +601,10 @@
 
     <!-- 2. Yarmouth Anchor -->
     <div class="card" id="card-ya">
-      <img class="card-photo" src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-1442005255821207503/original/7e432053-2f25-4cc4-a206-0be4ae5842c6.jpeg?im_w=720" alt="The Yarmouth Anchor">
+      <div style="position:relative;">
+        <img class="card-photo" src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-1442005255821207503/original/7e432053-2f25-4cc4-a206-0be4ae5842c6.jpeg?im_w=720" alt="The Yarmouth Anchor">
+        <span class="option-pill">Option 2</span>
+      </div>
       <div class="card-header">
         <div class="card-badges">
           <span class="badge badge-green">Dog friendly</span>
@@ -617,7 +640,10 @@
 
     <!-- 3. Cape Cod Family Vacation Home -->
     <div class="card" id="card-fv">
-      <img class="card-photo" src="https://a0.muscache.com/im/pictures/8b7c00e4-c697-4f6f-9496-b9794720e25f.jpg?im_w=720" alt="Cape Cod Family Vacation Home">
+      <div style="position:relative;">
+        <img class="card-photo" src="https://a0.muscache.com/im/pictures/8b7c00e4-c697-4f6f-9496-b9794720e25f.jpg?im_w=720" alt="Cape Cod Family Vacation Home">
+        <span class="option-pill">Option 3</span>
+      </div>
       <div class="card-header">
         <div class="card-badges">
           <span class="badge badge-red">⭐ Top rated</span>
@@ -652,7 +678,10 @@
 
     <!-- 4. Time & Tide -->
     <div class="card" id="card-tt">
-      <img class="card-photo" src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-600580733613962388/original/855a7bc4-0e5f-4330-904e-68edcfa3af64.jpeg?im_w=720" alt="Time &amp; Tide">
+      <div style="position:relative;">
+        <img class="card-photo" src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-600580733613962388/original/855a7bc4-0e5f-4330-904e-68edcfa3af64.jpeg?im_w=720" alt="Time &amp; Tide">
+        <span class="option-pill">Option 4</span>
+      </div>
       <div class="card-header">
         <p class="card-location">Yarmouth, MA</p>
         <p class="card-name">Time &amp; Tide</p>
@@ -684,7 +713,10 @@
 
     <!-- 5. The Salty Doors -->
     <div class="card" id="card-sd">
-      <img class="card-photo" src="https://a0.muscache.com/im/pictures/hosting/Hosting-1096207857239256683/original/b2b04ec4-0aaa-4855-a06f-4eaab0ebced0.jpeg?im_w=720" alt="The Salty Doors">
+      <div style="position:relative;">
+        <img class="card-photo" src="https://a0.muscache.com/im/pictures/hosting/Hosting-1096207857239256683/original/b2b04ec4-0aaa-4855-a06f-4eaab0ebced0.jpeg?im_w=720" alt="The Salty Doors">
+        <span class="option-pill">Option 5</span>
+      </div>
       <div class="card-header">
         <div class="card-badges">
           <span class="badge badge-red">Top pick</span>
@@ -720,7 +752,10 @@
 
     <!-- 6. Sailor's Spirit -->
     <div class="card" id="card-ss">
-      <img class="card-photo" src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-762263304974677398/original/e6f9f3e9-cd00-4af1-bf37-f0873155a97e.jpeg?im_w=720" alt="Sailor's Spirit">
+      <div style="position:relative;">
+        <img class="card-photo" src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-762263304974677398/original/e6f9f3e9-cd00-4af1-bf37-f0873155a97e.jpeg?im_w=720" alt="Sailor's Spirit">
+        <span class="option-pill">Option 6</span>
+      </div>
       <div class="card-header">
         <p class="card-location">Yarmouth, MA</p>
         <p class="card-name">Sailor's Spirit</p>
@@ -752,7 +787,10 @@
 
     <!-- 7. Sunroom + Spacious Deck -->
     <div class="card" id="card-su">
-      <img class="card-photo" src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-1040457455666110587/original/ee0fcdb9-dd15-4bc1-9462-3da206980f29.jpeg?im_w=720" alt="Sunroom + Spacious Deck">
+      <div style="position:relative;">
+        <img class="card-photo" src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-1040457455666110587/original/ee0fcdb9-dd15-4bc1-9462-3da206980f29.jpeg?im_w=720" alt="Sunroom + Spacious Deck">
+        <span class="option-pill">Option 7</span>
+      </div>
       <div class="card-header">
         <div class="card-badges">
           <span class="badge badge-green">Rare find</span>
@@ -831,36 +869,35 @@
 <!-- ─── ACTIVITIES ─── -->
 <div class="section">
   <span class="section-label">What we're doing</span>
-  <h2 class="section-title">The itinerary</h2>
-  <p class="section-desc">From bikes on the Rail Trail to sunset BBQs — here's what's on the agenda.</p>
+  <h2 class="section-title">Activities</h2>
 
   <div class="activities-grid">
 
     <div class="activity-card">
       <span class="activity-icon">🚴</span>
       <p class="activity-name">Cape Cod Rail Trail</p>
-      <p class="activity-detail">22+ miles of paved trail through the heart of the Cape. Flat, scenic, and perfect for all ages. Rent bikes right at the trailhead — <a href="https://www.denniscyclecapecod.com/" target="_blank" style="color:var(--cherry);font-weight:600;">Dennis Cycle Center</a> has adult rentals, kids bikes, and trail-a-bikes for toddlers. Book ahead for July 4th weekend.</p>
+      <p class="activity-detail">22+ miles of paved trail through the heart of the Cape. Flat, scenic, and perfect for all ages. Rent bikes right at the trailhead — <a href="https://www.denniscyclecenter.com/" target="_blank" style="color:var(--cherry);font-weight:600;">Dennis Cycle Center</a> has adult rentals, kids bikes, and trail-a-bikes for toddlers.</p>
       <span class="activity-tag">Must-do</span>
     </div>
 
     <div class="activity-card">
       <span class="activity-icon">⛳</span>
-      <p class="activity-name">Mini Golf · Pirate's Cove</p>
-      <p class="activity-detail">Classic Cape Cod mini golf right in Yarmouth — two courses, pirate theme, perfect for toddlers and competitive adults alike. <a href="https://www.piratescove.net/south-yarmouth-massachusetts/" target="_blank" style="color:var(--cherry);font-weight:600;">See pricing at Pirate's Cove →</a></p>
+      <p class="activity-name">Mini Golf</p>
+      <p class="activity-detail">There are plenty of mini golf spots around the Cape — perfect for toddlers and competitive adults alike. One great option close to most of our Airbnb listings: <a href="https://www.piratescove.net/locations/massachusetts/south-yarmouth/" target="_blank" style="color:var(--cherry);font-weight:600;">Pirate's Cove in South Yarmouth →</a></p>
       <span class="activity-tag">Family fun</span>
     </div>
 
     <div class="activity-card">
       <span class="activity-icon">🔥</span>
       <p class="activity-name">BBQ Night at the Airbnb</p>
-      <p class="activity-detail">Pick up fresh lobster, clams, and fish from <a href="https://maps.app.goo.gl/search/Andreas+West+Yarmouth+Fish+Lobster" target="_blank" style="color:var(--cherry);font-weight:600;">Andrea's West Yarmouth Fish & Lobster</a>, fire up the grill, and spend the evening together. Most listings include a grill and outdoor seating.</p>
+      <p class="activity-detail">There are plenty of fresh seafood markets around the area — pick up lobster, clams, and fish, fire up the grill, and spend the evening together. One great local spot: <a href="https://www.instagram.com/andreawyarmouthfishandlobster/" target="_blank" style="color:var(--cherry);font-weight:600;">Andrea's West Yarmouth Fish & Lobster →</a> Most listings include a grill and outdoor seating.</p>
       <span class="activity-tag">Group dinner</span>
     </div>
 
     <div class="activity-card">
       <span class="activity-icon">🏖️</span>
       <p class="activity-name">Mayflower Beach</p>
-      <p class="activity-detail">One of the Cape's most beautiful bayside beaches in Dennis — calm, shallow water that's perfect for toddlers. Closest listing: <strong>Sunroom + Spacious Deck</strong> is just 8 min away.</p>
+      <p class="activity-detail"><a href="https://www.capecod.com/mayflower-beach/" target="_blank" style="color:var(--cherry);font-weight:600;">Mayflower Beach</a> is one of the Cape's most beautiful bayside beaches in Dennis — calm, shallow water that's perfect for toddlers. Closest listing: <strong>Option 7 · Sunroom + Spacious Deck</strong> is just 8 min away.</p>
       <span class="activity-tag">Beach day</span>
     </div>
 
@@ -922,7 +959,7 @@
           <div>
             <p style="font-size:11px;font-weight:700;color:var(--cherry);margin-bottom:2px;">Evening</p>
             <p style="font-size:13px;font-weight:600;color:var(--navy);">Dinner Out</p>
-            <p style="font-size:11px;color:var(--muted);line-height:1.5;">Option: <a href="https://www.skipperrestaurant.com/" target="_blank" style="color:var(--cherry);font-weight:600;">The Skipper Restaurant &amp; Chowder House</a> — ocean views &amp; playground across the street</p>
+            <p style="font-size:11px;color:var(--muted);line-height:1.5;">Option: <a href="https://skipperrestaurant.com/" target="_blank" style="color:var(--cherry);font-weight:600;">The Skipper Restaurant &amp; Chowder House</a> — ocean views &amp; playground across the street</p>
           </div>
         </div>
       </div>
@@ -1036,7 +1073,7 @@
 
       <div class="food-card">
         <span class="food-icon">🦞</span>
-        <p class="food-name">Andrea's West Yarmouth Fish &amp; Lobster</p>
+        <p class="food-name"><a href="https://www.instagram.com/andreawyarmouthfishandlobster/" target="_blank" style="color: var(--navy); text-decoration: underline; text-decoration-color: var(--peach);">Andrea's West Yarmouth Fish &amp; Lobster</a></p>
         <p class="food-detail">Local seafood market for fresh lobster, clams &amp; fish. Pick up on arrival day and cook it right at the Airbnb — perfect for a big group BBQ night.</p>
       </div>
 
@@ -1048,7 +1085,7 @@
 
       <div class="food-card">
         <span class="food-icon">🦞</span>
-        <p class="food-name">The Skipper Restaurant &amp; Chowder House</p>
+        <p class="food-name"><a href="https://skipperrestaurant.com/" target="_blank" style="color: var(--navy); text-decoration: underline; text-decoration-color: var(--peach);">The Skipper Restaurant &amp; Chowder House</a></p>
         <p class="food-detail">Classic Cape seafood spot with ocean views right across the street — and a playground across the way for the toddlers. Perfect for a laid-back family dinner.</p>
       </div>
 
@@ -1185,6 +1222,7 @@
   var mapActivities = [
     { lat: 41.6521, lng: -70.2842, emoji: '🛍️', name: "Hyannis Main Street",   desc: "Shopping, dining, waterfront & Mariner Cafe" },
     { lat: 41.7558, lng: -70.2008, emoji: '🏖️', name: "Mayflower Beach",        desc: "Dennis · calm shallow water · great for toddlers" },
+    { lat: 41.6582, lng: -70.2089, emoji: '⛳', name: "Pirate's Cove Mini Golf", desc: "South Yarmouth · two courses · great for all ages" },
   ];
 
   var isMobile = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
