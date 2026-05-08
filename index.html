@@ -357,53 +357,11 @@
       margin-top: auto;
     }
 
-    /* ── VOTE ROW ── */
-    .vote-row {
-      display: flex;
-      align-items: center;
-      gap: 5px;
+    /* ── GROUP CHAT CTA ── */
+    .vote-cta {
+      font-size: 11px;
+      color: var(--muted);
       margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
-
-    .vote-label {
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-right: 2px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      white-space: nowrap;
-    }
-
-    .vote-btn {
-      font-family: 'Poppins', sans-serif;
-      font-size: 10px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 100px;
-      border: 1.5px solid var(--border);
-      background: #fff;
-      color: var(--muted);
-      cursor: pointer;
-      transition: all 0.15s;
-      white-space: nowrap;
-    }
-
-    .vote-btn:hover { border-color: var(--cherry); color: var(--cherry); }
-
-    .vote-btn.voted {
-      background: var(--cherry);
-      border-color: var(--cherry);
-      color: #fff;
-    }
-
-    .vote-tally {
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--cherry);
-      margin-left: 2px;
-      white-space: nowrap;
     }
 
     /* ── BOOK BUTTON ── */
@@ -538,8 +496,6 @@
       /* Cards: slightly tighter photo */
       .card-photo { height: 160px; }
 
-      /* Vote buttons: ensure they wrap neatly */
-      .vote-row { flex-wrap: wrap; }
     }
   </style>
 </head>
@@ -615,13 +571,7 @@
         </div>
         <div id="h-unavail" style="display:none;" class="unavail-notice"></div>
         <div class="card-actions">
-          <div class="vote-row">
-            <span class="vote-label">Vote:</span>
-            <button class="vote-btn" id="h-v1" onclick="toggleVote('h',1)">Fam 1</button>
-            <button class="vote-btn" id="h-v2" onclick="toggleVote('h',2)">Fam 2</button>
-            <button class="vote-btn" id="h-v3" onclick="toggleVote('h',3)">Fam 3</button>
-            <span class="vote-tally" id="h-tally"></span>
-          </div>
+          <p class="vote-cta">💬 Like this one? Text the group chat!</p>
           <div class="card-footer">
             <a href="https://www.airbnb.com/rooms/33245821" target="_blank" class="btn-book">View on Airbnb →</a>
           </div>
@@ -657,13 +607,7 @@
         </div>
         <div id="ya-unavail" style="display:none;" class="unavail-notice"></div>
         <div class="card-actions">
-          <div class="vote-row">
-            <span class="vote-label">Vote:</span>
-            <button class="vote-btn" id="ya-v1" onclick="toggleVote('ya',1)">Fam 1</button>
-            <button class="vote-btn" id="ya-v2" onclick="toggleVote('ya',2)">Fam 2</button>
-            <button class="vote-btn" id="ya-v3" onclick="toggleVote('ya',3)">Fam 3</button>
-            <span class="vote-tally" id="ya-tally"></span>
-          </div>
+          <p class="vote-cta">💬 Like this one? Text the group chat!</p>
           <div class="card-footer">
             <a href="https://www.airbnb.com/rooms/1442005255821207503" target="_blank" class="btn-book">View on Airbnb →</a>
           </div>
@@ -698,13 +642,7 @@
         </div>
         <div id="fv-unavail" style="display:none;" class="unavail-notice"></div>
         <div class="card-actions">
-          <div class="vote-row">
-            <span class="vote-label">Vote:</span>
-            <button class="vote-btn" id="fv-v1" onclick="toggleVote('fv',1)">Fam 1</button>
-            <button class="vote-btn" id="fv-v2" onclick="toggleVote('fv',2)">Fam 2</button>
-            <button class="vote-btn" id="fv-v3" onclick="toggleVote('fv',3)">Fam 3</button>
-            <span class="vote-tally" id="fv-tally"></span>
-          </div>
+          <p class="vote-cta">💬 Like this one? Text the group chat!</p>
           <div class="card-footer">
             <a href="https://www.airbnb.com/rooms/10610406" target="_blank" class="btn-book">View on Airbnb →</a>
           </div>
@@ -736,13 +674,7 @@
         </div>
         <div id="tt-unavail" style="display:none;" class="unavail-notice"></div>
         <div class="card-actions">
-          <div class="vote-row">
-            <span class="vote-label">Vote:</span>
-            <button class="vote-btn" id="tt-v1" onclick="toggleVote('tt',1)">Fam 1</button>
-            <button class="vote-btn" id="tt-v2" onclick="toggleVote('tt',2)">Fam 2</button>
-            <button class="vote-btn" id="tt-v3" onclick="toggleVote('tt',3)">Fam 3</button>
-            <span class="vote-tally" id="tt-tally"></span>
-          </div>
+          <p class="vote-cta">💬 Like this one? Text the group chat!</p>
           <div class="card-footer">
             <a href="https://www.airbnb.com/rooms/600580733613962388" target="_blank" class="btn-book">View on Airbnb →</a>
           </div>
@@ -778,13 +710,7 @@
           <div class="price-total" id="sd-ptotal">$1,832 total for 2 nights · split 2 ways</div>
         </div>
         <div class="card-actions">
-          <div class="vote-row">
-            <span class="vote-label">Vote:</span>
-            <button class="vote-btn" id="sd-v1" onclick="toggleVote('sd',1)">Fam 1</button>
-            <button class="vote-btn" id="sd-v2" onclick="toggleVote('sd',2)">Fam 2</button>
-            <button class="vote-btn" id="sd-v3" onclick="toggleVote('sd',3)">Fam 3</button>
-            <span class="vote-tally" id="sd-tally"></span>
-          </div>
+          <p class="vote-cta">💬 Like this one? Text the group chat!</p>
           <div class="card-footer">
             <a href="https://www.airbnb.com/rooms/1096207857239256683" target="_blank" class="btn-book">View on Airbnb →</a>
           </div>
@@ -816,13 +742,7 @@
         </div>
         <div id="ss-unavail" style="display:none;" class="unavail-notice"></div>
         <div class="card-actions">
-          <div class="vote-row">
-            <span class="vote-label">Vote:</span>
-            <button class="vote-btn" id="ss-v1" onclick="toggleVote('ss',1)">Fam 1</button>
-            <button class="vote-btn" id="ss-v2" onclick="toggleVote('ss',2)">Fam 2</button>
-            <button class="vote-btn" id="ss-v3" onclick="toggleVote('ss',3)">Fam 3</button>
-            <span class="vote-tally" id="ss-tally"></span>
-          </div>
+          <p class="vote-cta">💬 Like this one? Text the group chat!</p>
           <div class="card-footer">
             <a href="https://www.airbnb.com/rooms/762263304974677398" target="_blank" class="btn-book">View on Airbnb →</a>
           </div>
@@ -856,13 +776,7 @@
         </div>
         <div id="su-unavail" style="display:none;" class="unavail-notice"></div>
         <div class="card-actions">
-          <div class="vote-row">
-            <span class="vote-label">Vote:</span>
-            <button class="vote-btn" id="su-v1" onclick="toggleVote('su',1)">Fam 1</button>
-            <button class="vote-btn" id="su-v2" onclick="toggleVote('su',2)">Fam 2</button>
-            <button class="vote-btn" id="su-v3" onclick="toggleVote('su',3)">Fam 3</button>
-            <span class="vote-tally" id="su-tally"></span>
-          </div>
+          <p class="vote-cta">💬 Like this one? Text the group chat!</p>
           <div class="card-footer">
             <a href="https://www.airbnb.com/rooms/1040457455666110587" target="_blank" class="btn-book">View on Airbnb →</a>
           </div>
@@ -901,9 +815,13 @@
       <span style="width:20px;height:20px;background:#FF9F6B;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">🛒</span>
       <span style="color:#444;">Grocery stores</span>
     </div>
-    <div style="display:flex;align-items:center;gap:8px;">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
       <span style="width:20px;height:20px;background:#0EA5E9;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">🏖️</span>
       <span style="color:#444;">Activities & beaches</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span style="display:inline-block;width:20px;height:5px;background:#22C55E;border-radius:3px;flex-shrink:0;"></span>
+      <span style="color:#444;">Rail trail route</span>
     </div>
   </div>
 </div>
@@ -958,6 +876,148 @@
       <p class="activity-name">Downtown Hyannis on Main St</p>
       <p class="activity-detail">Stroll the main drag in Hyannis for bakeries, boutiques, ice cream, and waterfront views. Easy half-day stop from most listings.</p>
       <span class="activity-tag">Shopping &amp; eats</span>
+    </div>
+
+  </div>
+</div>
+
+<hr class="div">
+
+<!-- ─── ITINERARY ─── -->
+<div class="section">
+  <span class="section-label">The plan</span>
+  <h2 class="section-title">Weekend itinerary</h2>
+  <p class="section-desc">A loose plan for the weekend — subject to vibes, nap schedules, and weather permitting ⛅</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;">
+
+    <!-- Thursday -->
+    <div style="border:1px solid var(--border);border-radius:16px;overflow:hidden;">
+      <div style="background:var(--navy);padding:18px 20px;">
+        <p style="font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:4px;">Day 1</p>
+        <p style="font-size:16px;font-weight:700;color:#fff;margin-bottom:2px;">Thursday, July 2</p>
+        <p style="font-size:11px;color:var(--peach);font-weight:500;">Arrival Day</p>
+      </div>
+      <div style="padding:18px 20px;display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <span style="font-size:18px;flex-shrink:0;">🚗</span>
+          <div>
+            <p style="font-size:11px;font-weight:700;color:var(--cherry);margin-bottom:2px;">12:00 PM</p>
+            <p style="font-size:13px;font-weight:600;color:var(--navy);">Drive from Boston</p>
+            <p style="font-size:11px;color:var(--muted);line-height:1.5;">Hit the road — ~1.5 hrs to the Cape (plan for summer traffic)</p>
+          </div>
+        </div>
+        <div style="border-top:1px solid var(--border);"></div>
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <span style="font-size:18px;flex-shrink:0;">🏠</span>
+          <div>
+            <p style="font-size:11px;font-weight:700;color:var(--cherry);margin-bottom:2px;">4:00 PM</p>
+            <p style="font-size:13px;font-weight:600;color:var(--navy);">Airbnb Check-in</p>
+            <p style="font-size:11px;color:var(--muted);line-height:1.5;">Settle in, unpack, let the toddlers run</p>
+          </div>
+        </div>
+        <div style="border-top:1px solid var(--border);"></div>
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <span style="font-size:18px;flex-shrink:0;">🦞</span>
+          <div>
+            <p style="font-size:11px;font-weight:700;color:var(--cherry);margin-bottom:2px;">Evening</p>
+            <p style="font-size:13px;font-weight:600;color:var(--navy);">Dinner Out</p>
+            <p style="font-size:11px;color:var(--muted);line-height:1.5;">Option: <a href="https://www.skipperrestaurant.com/" target="_blank" style="color:var(--cherry);font-weight:600;">The Skipper Restaurant &amp; Chowder House</a> — ocean views &amp; playground across the street</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Friday -->
+    <div style="border:1px solid var(--border);border-radius:16px;overflow:hidden;">
+      <div style="background:var(--navy);padding:18px 20px;">
+        <p style="font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:4px;">Day 2</p>
+        <p style="font-size:16px;font-weight:700;color:#fff;margin-bottom:2px;">Friday, July 3</p>
+        <p style="font-size:11px;color:var(--peach);font-weight:500;">Adventure Day ⛅ weather permitting</p>
+      </div>
+      <div style="padding:18px 20px;display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <span style="font-size:18px;flex-shrink:0;">🚴</span>
+          <div>
+            <p style="font-size:11px;font-weight:700;color:var(--cherry);margin-bottom:2px;">Morning</p>
+            <p style="font-size:13px;font-weight:600;color:var(--navy);">Cape Cod Rail Trail</p>
+            <p style="font-size:11px;color:var(--muted);line-height:1.5;">Bikes from Dennis Cycle Center — trail-a-bikes for the toddlers</p>
+          </div>
+        </div>
+        <div style="border-top:1px solid var(--border);"></div>
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <span style="font-size:18px;flex-shrink:0;">🥪</span>
+          <div>
+            <p style="font-size:11px;font-weight:700;color:var(--cherry);margin-bottom:2px;">Lunch</p>
+            <p style="font-size:13px;font-weight:600;color:var(--navy);">Picnic or Seafood Rolls</p>
+            <p style="font-size:11px;color:var(--muted);line-height:1.5;">Pack a picnic or grab lobster rolls from seafood shacks along the trail</p>
+          </div>
+        </div>
+        <div style="border-top:1px solid var(--border);"></div>
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <span style="font-size:18px;flex-shrink:0;">🏖️</span>
+          <div>
+            <p style="font-size:11px;font-weight:700;color:var(--cherry);margin-bottom:2px;">Afternoon · Optional</p>
+            <p style="font-size:13px;font-weight:600;color:var(--navy);">Beach after Biking</p>
+            <p style="font-size:11px;color:var(--muted);line-height:1.5;">Head to Mayflower Beach or closest beach to the Airbnb</p>
+          </div>
+        </div>
+        <div style="border-top:1px solid var(--border);"></div>
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <span style="font-size:18px;flex-shrink:0;">😴</span>
+          <div>
+            <p style="font-size:11px;font-weight:700;color:var(--cherry);margin-bottom:2px;">Late Afternoon</p>
+            <p style="font-size:13px;font-weight:600;color:var(--navy);">Back to the Airbnb</p>
+            <p style="font-size:11px;color:var(--muted);line-height:1.5;">Rest, nap time, and get ready for the evening</p>
+          </div>
+        </div>
+        <div style="border-top:1px solid var(--border);"></div>
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <span style="font-size:18px;flex-shrink:0;">🔥</span>
+          <div>
+            <p style="font-size:11px;font-weight:700;color:var(--cherry);margin-bottom:2px;">Evening</p>
+            <p style="font-size:13px;font-weight:600;color:var(--navy);">BBQ Night</p>
+            <p style="font-size:11px;color:var(--muted);line-height:1.5;">Fresh seafood from Andrea's Fish &amp; Lobster, fired up on the grill</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Saturday -->
+    <div style="border:1px solid var(--border);border-radius:16px;overflow:hidden;">
+      <div style="background:var(--cherry);padding:18px 20px;">
+        <p style="font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:4px;">Day 3</p>
+        <p style="font-size:16px;font-weight:700;color:#fff;margin-bottom:2px;">Saturday, July 4th 🎆</p>
+        <p style="font-size:11px;color:rgba(255,255,255,0.8);font-weight:500;">Independence Day ⛅ weather permitting</p>
+      </div>
+      <div style="padding:18px 20px;display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <span style="font-size:18px;flex-shrink:0;">🏖️</span>
+          <div>
+            <p style="font-size:11px;font-weight:700;color:var(--cherry);margin-bottom:2px;">Morning</p>
+            <p style="font-size:13px;font-weight:600;color:var(--navy);">Beach Day</p>
+            <p style="font-size:11px;color:var(--muted);line-height:1.5;">One last beach morning — second beach option TBD based on Airbnb location</p>
+          </div>
+        </div>
+        <div style="border-top:1px solid var(--border);"></div>
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <span style="font-size:18px;flex-shrink:0;">🏠</span>
+          <div>
+            <p style="font-size:11px;font-weight:700;color:var(--cherry);margin-bottom:2px;">12:00 PM</p>
+            <p style="font-size:13px;font-weight:600;color:var(--navy);">Airbnb Checkout</p>
+            <p style="font-size:11px;color:var(--muted);line-height:1.5;">Pack up and head out</p>
+          </div>
+        </div>
+        <div style="border-top:1px solid var(--border);"></div>
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <span style="font-size:18px;flex-shrink:0;">☕</span>
+          <div>
+            <p style="font-size:11px;font-weight:700;color:var(--cherry);margin-bottom:2px;">Afternoon</p>
+            <p style="font-size:13px;font-weight:600;color:var(--navy);">Coffee &amp; Brunch in Hyannis</p>
+            <p style="font-size:11px;color:var(--muted);line-height:1.5;">Stop at <a href="https://www.mariner.cafe/" target="_blank" style="color:var(--cherry);font-weight:600;">Mariner Cafe</a> on Main St before heading back to Boston</p>
+          </div>
+        </div>
+      </div>
     </div>
 
   </div>
@@ -1031,8 +1091,6 @@
   };
 
   var currentOpt = 'a';
-  // votes: { [id]: { 1: bool, 2: bool, 3: bool } }
-  var votes = JSON.parse(localStorage.getItem('cc-votes') || '{}');
 
   function fmt(n) {
     return '$' + Math.round(n).toLocaleString();
@@ -1094,42 +1152,8 @@
     updatePrices(opt);
   }
 
-  // ── VOTING ──
-  function toggleVote(id, fam) {
-    if (!votes[id]) votes[id] = { 1: false, 2: false, 3: false };
-    votes[id][fam] = !votes[id][fam];
-    localStorage.setItem('cc-votes', JSON.stringify(votes));
-    renderVotes(id);
-  }
-
-  function renderVotes(id) {
-    var v = votes[id] || { 1: false, 2: false, 3: false };
-    [1, 2, 3].forEach(function(fam) {
-      var btn = document.getElementById(id + '-v' + fam);
-      if (btn) {
-        btn.classList.toggle('voted', !!v[fam]);
-      }
-    });
-    var count = [v[1], v[2], v[3]].filter(Boolean).length;
-    var tally = document.getElementById(id + '-tally');
-    if (tally) {
-      if (count === 0) {
-        tally.textContent = '';
-      } else if (count === 1) {
-        tally.textContent = '· 1 family in';
-      } else {
-        tally.textContent = '· ' + count + ' families in ❤️';
-      }
-    }
-  }
-
   // ── INIT ──
   window.addEventListener('DOMContentLoaded', function() {
-    // Restore votes from localStorage
-    Object.keys(data).forEach(function(id) {
-      renderVotes(id);
-    });
-    // Set initial prices
     updatePrices('a');
   });
 </script>
@@ -1159,7 +1183,6 @@
   ];
 
   var mapActivities = [
-    { lat: 41.7076, lng: -70.1858, emoji: '🚴', name: "Cape Cod Rail Trail",   desc: "22+ miles of paved trail · Dennis trailhead" },
     { lat: 41.6521, lng: -70.2842, emoji: '🛍️', name: "Hyannis Main Street",   desc: "Shopping, dining, waterfront & Mariner Cafe" },
     { lat: 41.7558, lng: -70.2008, emoji: '🏖️', name: "Mayflower Beach",        desc: "Dennis · calm shallow water · great for toddlers" },
   ];
@@ -1280,8 +1303,102 @@
       .bindPopup(popupHtml(a.name, a.desc));
   });
 
+  // ── CAPE COD RAIL TRAIL ROUTE ──
+  var ccrtPath = [
+    [41.6857, -70.1682], // Dennis Cycle Center (trailhead)
+    [41.6930, -70.1510],
+    [41.7010, -70.1330],
+    [41.7080, -70.1130],
+    [41.7160, -70.0950],
+    [41.7230, -70.0820],
+    [41.7276, -70.0729], // Seymour Pond
+    [41.7380, -70.0540],
+    [41.7490, -70.0400],
+    [41.7590, -70.0293], // Cobie's
+  ];
+
+  L.polyline(ccrtPath, {
+    color: '#22C55E',
+    weight: 5,
+    opacity: 0.85,
+    dashArray: '12, 7',
+    lineJoin: 'round'
+  }).addTo(map).bindTooltip('🚴 Cape Cod Rail Trail · ~10 mi Dennis → Brewster', { sticky: true });
+
+  var ccrtStops = [
+    { lat: 41.6857, lng: -70.1682, emoji: '🚲', name: "Dennis Cycle Center",
+      desc: "Start here · Free parking · Bike rentals & tune-ups · <a href='https://www.denniscycle.com' target='_blank' style='color:#E8365D;'>denniscycle.com</a>", bg: '#22C55E' },
+    { lat: 41.7276, lng: -70.0729, emoji: '🏞️', name: "Seymour Pond",
+      desc: "Rest stop · Scenic pond in Nickerson State Park · Brewster", bg: '#0EA5E9' },
+    { lat: 41.7590, lng: -70.0293, emoji: '🍟', name: "Cobie's",
+      desc: "Lunch & trail end · Classic Cape seafood & burgers · Brewster", bg: '#E8365D' },
+  ];
+
+  ccrtStops.forEach(function(s) {
+    bounds.push([s.lat, s.lng]);
+    L.marker([s.lat, s.lng], { icon: makePin(s.emoji, s.bg, 34), zIndexOffset: 800 })
+      .addTo(map)
+      .bindTooltip(s.name, { direction: 'top', offset: [0, -18] })
+      .bindPopup(popupHtml(s.name, s.desc));
+  });
+
   // Fit all pins
   if (bounds.length) map.fitBounds(bounds, { padding: [40, 50] });
+</script>
+
+<!-- ─── PASSWORD GATE ─── -->
+<div id="pw-gate" style="
+  position:fixed;inset:0;z-index:99999;
+  background:#0D2137;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:24px;font-family:'Poppins',sans-serif;
+">
+  <p style="font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:24px;">Pack &amp; Play · Trip Planning</p>
+  <h1 style="font-size:clamp(36px,8vw,64px);font-weight:700;color:#fff;letter-spacing:-2px;margin-bottom:8px;text-align:center;">The Great Cape Escape</h1>
+  <p style="font-size:13px;font-weight:500;letter-spacing:3px;color:#FF9F6B;text-transform:uppercase;margin-bottom:40px;">July 2 – 4, 2026 · Cape Cod, MA</p>
+
+  <div style="width:100%;max-width:320px;">
+    <input id="pw-input" type="password" placeholder="Enter password"
+      style="width:100%;padding:14px 16px;border-radius:10px;border:2px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.08);color:#fff;font-family:'Poppins',sans-serif;font-size:15px;font-weight:500;outline:none;box-sizing:border-box;margin-bottom:10px;transition:border-color 0.2s;"
+      onkeydown="if(event.key==='Enter') checkPw()"
+    />
+    <button onclick="checkPw()" style="width:100%;padding:14px;border-radius:10px;border:none;background:#E8365D;color:#fff;font-family:'Poppins',sans-serif;font-size:14px;font-weight:700;cursor:pointer;letter-spacing:0.5px;transition:opacity 0.15s;" onmouseover="this.style.opacity='0.88'" onmouseout="this.style.opacity='1'">
+      Let's Go →
+    </button>
+    <p id="pw-error" style="color:#FF9F6B;font-size:12px;text-align:center;margin-top:10px;opacity:0;transition:opacity 0.2s;">Wrong password — try again</p>
+  </div>
+
+  <p style="position:absolute;bottom:24px;font-size:10px;color:rgba(255,255,255,0.2);letter-spacing:1px;">PRIVATE · INVITE ONLY</p>
+</div>
+
+<script>
+  // Skip gate if already authenticated this session
+  if (sessionStorage.getItem('cc-auth') === '1') {
+    document.getElementById('pw-gate').style.display = 'none';
+  }
+
+  function checkPw() {
+    var input = document.getElementById('pw-input').value;
+    if (input === 'CapeEscape2026') {
+      sessionStorage.setItem('cc-auth', '1');
+      var gate = document.getElementById('pw-gate');
+      gate.style.transition = 'opacity 0.4s';
+      gate.style.opacity = '0';
+      setTimeout(function() { gate.style.display = 'none'; }, 400);
+    } else {
+      var err = document.getElementById('pw-error');
+      var inp = document.getElementById('pw-input');
+      err.style.opacity = '1';
+      inp.style.borderColor = '#E8365D';
+      inp.value = '';
+      inp.focus();
+      setTimeout(function() {
+        err.style.opacity = '0';
+        inp.style.borderColor = 'rgba(255,255,255,0.15)';
+      }, 2500);
+    }
+  }
 </script>
 </body>
 </html>
