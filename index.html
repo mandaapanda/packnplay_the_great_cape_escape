@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Great Cape Escape · July 4th 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+  <style>
+    :root {
+      --cherry: #E8365D;
+      --peach: #FF9F6B;
+      --navy: #0D2137;
+      --cream: #FFF0E8;
+      --white: #fff;
+      --text: #1A1A1A;
+      --muted: #666;
+      --light: #999;
+      --border: #E8E8E8;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--navy);
+      padding: 72px 24px 64px;
+      text-align: center;
+    }
+
+    .hero-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 28px;
+    }
+
+    .hero-title {
+      font-size: clamp(48px, 10vw, 80px);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+      letter-spacing: -2px;
+      margin-bottom: 10px;
+    }
+
+    .hero-title span { color: var(--cherry); }
+
+    .hero-sub {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      color: var(--peach);
+      text-transform: uppercase;
+      margin-bottom: 36px;
+    }
+
+    .hero-divider {
+      width: 40px;
+      height: 3px;
+      background: var(--cherry);
+      border-radius: 2px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-tagline {
+      font-size: 16px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.7;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    /* ── TRIP STATS STRIP ── */
+    .stats {
+      background: var(--cream);
+      padding: 20px 24px;
+    }
+
+    .stats-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .stat {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--navy);
+      font-weight: 500;
+    }
+
+    .stat-icon { font-size: 16px; }
+
+    /* ── SECTION COMMON ── */
+    .section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+
+    .section-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--cherry);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .section-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 36px;
+      line-height: 1.7;
+      max-width: 520px;
+    }
+
+    hr.div { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+    /* ── PRICING TOGGLE ── */
+    .toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .toggle-btns {
+      display: flex;
+      background: #F2F2F2;
+      border-radius: 100px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .toggle-btn {
+      padding: 6px 16px;
+      border-radius: 100px;
+      border: none;
+      background: transparent;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .toggle-btn.active {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    /* Hidden listing notice */
+    .hidden-notice {
+      display: none;
+      background: #F2F2F2;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    /* ── LISTING CARDS ── */
+    .listings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card-photo {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      background: #c8d8e4;
+    }
+
+    /* Cards use flex column so footer always sticks to bottom */
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      transition: box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+
+    .card-header {
+      background: var(--navy);
+      padding: 20px 20px 18px;
+      position: relative;
+    }
+
+    .card-location {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 5px;
+    }
+
+    .card-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .card-rating {
+      font-size: 12px;
+      color: var(--peach);
+      font-weight: 500;
+    }
+
+    .card-badges {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: flex-end;
+    }
+
+    .badge {
+      font-size: 9px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    .badge-red { background: var(--cherry); color: #fff; }
+    .badge-peach { background: var(--peach); color: #7A3010; }
+    .badge-green { background: #D1FAE5; color: #065F46; }
+    .badge-warn { background: #FEF3C7; color: #92400E; }
+
+    /* card-body grows to fill available height */
+    .card-body {
+      padding: 16px 20px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-specs {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      font-size: 10px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 100px;
+      background: var(--cream);
+      color: var(--navy);
+    }
+
+    .tag-dog { background: #FEF3C7; color: #92400E; }
+    .tag-warn { background: #FEE2E2; color: #991B1B; }
+
+    .card-price {
+      background: #F8F8F8;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .price-row:last-child { margin-bottom: 0; }
+
+    .price-val {
+      font-weight: 600;
+      color: var(--cherry);
+      font-size: 14px;
+    }
+
+    .price-total {
+      font-size: 11px;
+      color: var(--light);
+      text-align: right;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    .unavail-notice {
+      background: #FEF3C7;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 11px;
+      color: #92400E;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    /* card-actions always pushed to bottom */
+    .card-actions {
+      margin-top: auto;
+    }
+
+    /* ── VOTE ROW ── */
+    .vote-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .vote-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-right: 2px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .vote-btn {
+      font-family: 'Poppins', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 100px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .vote-btn:hover { border-color: var(--cherry); color: var(--cherry); }
+
+    .vote-btn.voted {
+      background: var(--cherry);
+      border-color: var(--cherry);
+      color: #fff;
+    }
+
+    .vote-tally {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--cherry);
+      margin-left: 2px;
+      white-space: nowrap;
+    }
+
+    /* ── BOOK BUTTON ── */
+    .card-footer {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-book {
+      flex: 1;
+      background: var(--cherry);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      display: block;
+      transition: opacity 0.15s;
+    }
+
+    .btn-book:hover { opacity: 0.88; }
+
+    /* ── ACTIVITIES ── */
+    .activities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .activity-card {
+      background: var(--cream);
+      border-radius: 14px;
+      padding: 22px 20px;
+    }
+
+    .activity-icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .activity-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .activity-detail {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .activity-tag {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 100px;
+      background: rgba(232,54,93,0.1);
+      color: var(--cherry);
+    }
+
+    /* ── FOOD ── */
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .food-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .food-icon { font-size: 26px; margin-bottom: 10px; display: block; }
+    .food-name { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+    .food-detail { font-size: 12px; color: var(--muted); line-height: 1.6; }
+    .food-coming { opacity: 0.5; border-style: dashed; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      padding: 48px 24px;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .footer-logo span { color: var(--cherry); }
+
+    .footer-sub {
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: var(--peach);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .footer-note {
+      font-size: 11px;
+      color: rgba(255,255,255,0.25);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .hero { padding: 56px 20px 48px; }
+      .section { padding: 48px 20px; }
+      .listings-grid { grid-template-columns: 1fr; }
+      .activities-grid { grid-template-columns: 1fr 1fr; }
+      .food-grid { grid-template-columns: 1fr 1fr; }
+
+      /* Toggle: stack label above buttons on small screens */
+      .toggle-wrap { flex-direction: column; align-items: flex-start; gap: 8px; }
+
+      /* Map: shorter on mobile, legend repositioned */
+      #listings-map { height: 320px !important; }
+      #map-legend-box { bottom: 8px !important; right: 8px !important; font-size: 10px !important; padding: 8px 10px !important; }
+
+      /* Cards: slightly tighter photo */
+      .card-photo { height: 160px; }
+
+      /* Vote buttons: ensure they wrap neatly */
+      .vote-row { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── HERO ─── -->
+<header class="hero">
+  <p class="hero-label">Pack &amp; Play · Trip Planning</p>
+  <h1 class="hero-title">The Great Cape Escape</h1>
+  <p class="hero-sub">July 2 – 4, 2026 · Cape Cod, MA</p>
+  <div class="hero-divider"></div>
+  <p class="hero-tagline">Up to three families. Two nights. One epic July 4th weekend on the Cape.</p>
+</header>
+
+<!-- ─── STATS STRIP ─── -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat"><span class="stat-icon">📅</span> Jul 2 – Jul 4, 2026</div>
+    <div class="stat"><span class="stat-icon">👨‍👩‍👧</span> Up to 3 families · 6 adults · 2 toddlers</div>
+    <div class="stat"><span class="stat-icon">🐾</span> Dog-friendly options available</div>
+    <div class="stat"><span class="stat-icon">🌊</span> Cape Cod, Massachusetts</div>
+  </div>
+</div>
+
+<!-- ─── AIRBNBS ─── -->
+<div class="section">
+  <span class="section-label">Where we're staying</span>
+  <h2 class="section-title">Pick your stay</h2>
+  <p class="section-desc">Seven options across the Cape — all available Jul 2–4. Toggle below to see the cost split per family.</p>
+
+  <!-- Pricing toggle -->
+  <div class="toggle-wrap">
+    <span class="toggle-label">Price split:</span>
+    <div class="toggle-btns">
+      <button class="toggle-btn active" onclick="setOption('a', this)">2 families</button>
+      <button class="toggle-btn" onclick="setOption('b', this)">3 families</button>
+    </div>
+    <span id="toggle-note" style="font-size:11px; color: var(--muted);">Families 1 &amp; 2 · 4 adults + 2 toddlers</span>
+  </div>
+
+  <div id="hidden-notice" class="hidden-notice">
+    🚫 <strong id="hidden-count">4</strong> listings hidden — too small for 3 families. Switch back to "2 families" to see them.
+  </div>
+
+  <div class="listings-grid" id="listings">
+
+    <!-- 1. Heather's Cottage -->
+    <div class="card" id="card-h">
+      <img class="card-photo" src="https://a0.muscache.com/im/pictures/miso/Hosting-33245821/original/45994de6-17ba-4d65-8e19-ad1834ed0516.jpeg?im_w=720" alt="Heather's Cottage">
+      <div class="card-header">
+        <div class="card-badges">
+          <span class="badge badge-red">Best value</span>
+          <span class="badge badge-green">Guest favorite</span>
+        </div>
+        <p class="card-location">Yarmouth, MA</p>
+        <p class="card-name">Heather's Cottage</p>
+        <p class="card-rating">⭐ 4.92 · 169 reviews</p>
+      </div>
+      <div class="card-body">
+        <p class="card-specs">3 bedrooms · 1 bath · 6 guests · Entire cottage</p>
+        <div class="card-tags">
+          <span class="tag">🐾 Pets allowed</span>
+          <span class="tag">🏡 Private backyard</span>
+          <span class="tag">🌊 &lt;2 mi to beach</span>
+          <span class="tag">⭐ Rare find</span>
+          <span class="tag tag-warn">⚠️ 1 bathroom</span>
+          <span class="tag tag-warn">⚠️ No linens (+$375)</span>
+        </div>
+        <div class="card-price">
+          <div class="price-row"><span>Per family</span><span class="price-val" id="h-pfam">$557</span></div>
+          <div class="price-row"><span>Per night / family</span><span class="price-val" id="h-pnight">$278</span></div>
+          <div class="price-total" id="h-ptotal">$1,113 total for 2 nights · split 2 ways</div>
+        </div>
+        <div id="h-unavail" style="display:none;" class="unavail-notice"></div>
+        <div class="card-actions">
+          <div class="vote-row">
+            <span class="vote-label">Vote:</span>
+            <button class="vote-btn" id="h-v1" onclick="toggleVote('h',1)">Fam 1</button>
+            <button class="vote-btn" id="h-v2" onclick="toggleVote('h',2)">Fam 2</button>
+            <button class="vote-btn" id="h-v3" onclick="toggleVote('h',3)">Fam 3</button>
+            <span class="vote-tally" id="h-tally"></span>
+          </div>
+          <div class="card-footer">
+            <a href="https://www.airbnb.com/rooms/33245821" target="_blank" class="btn-book">View on Airbnb →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Yarmouth Anchor -->
+    <div class="card" id="card-ya">
+      <img class="card-photo" src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-1442005255821207503/original/7e432053-2f25-4cc4-a206-0be4ae5842c6.jpeg?im_w=720" alt="The Yarmouth Anchor">
+      <div class="card-header">
+        <div class="card-badges">
+          <span class="badge badge-green">Dog friendly</span>
+        </div>
+        <p class="card-location">West Yarmouth, MA</p>
+        <p class="card-name">The Yarmouth Anchor</p>
+        <p class="card-rating">⭐ 4.56 · 9 reviews</p>
+      </div>
+      <div class="card-body">
+        <p class="card-specs">3 bedrooms · 2 baths · 6 guests · Entire home</p>
+        <div class="card-tags">
+          <span class="tag tag-dog">🐾 Dog friendly</span>
+          <span class="tag">🔥 Firepit</span>
+          <span class="tag">🍖 BBQ patio</span>
+          <span class="tag">❄️ Central AC</span>
+          <span class="tag">🌊 Near Seagull Beach</span>
+          <span class="tag">🛍️ 3.5 mi to Hyannis</span>
+        </div>
+        <div class="card-price">
+          <div class="price-row"><span>Per family</span><span class="price-val" id="ya-pfam">$718</span></div>
+          <div class="price-row"><span>Per night / family</span><span class="price-val" id="ya-pnight">$359</span></div>
+          <div class="price-total" id="ya-ptotal">$1,436 total for 2 nights · split 2 ways</div>
+        </div>
+        <div id="ya-unavail" style="display:none;" class="unavail-notice"></div>
+        <div class="card-actions">
+          <div class="vote-row">
+            <span class="vote-label">Vote:</span>
+            <button class="vote-btn" id="ya-v1" onclick="toggleVote('ya',1)">Fam 1</button>
+            <button class="vote-btn" id="ya-v2" onclick="toggleVote('ya',2)">Fam 2</button>
+            <button class="vote-btn" id="ya-v3" onclick="toggleVote('ya',3)">Fam 3</button>
+            <span class="vote-tally" id="ya-tally"></span>
+          </div>
+          <div class="card-footer">
+            <a href="https://www.airbnb.com/rooms/1442005255821207503" target="_blank" class="btn-book">View on Airbnb →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Cape Cod Family Vacation Home -->
+    <div class="card" id="card-fv">
+      <img class="card-photo" src="https://a0.muscache.com/im/pictures/8b7c00e4-c697-4f6f-9496-b9794720e25f.jpg?im_w=720" alt="Cape Cod Family Vacation Home">
+      <div class="card-header">
+        <div class="card-badges">
+          <span class="badge badge-red">⭐ Top rated</span>
+        </div>
+        <p class="card-location">Dennis, MA</p>
+        <p class="card-name">Cape Cod Family Vacation Home</p>
+        <p class="card-rating">⭐ 4.97 · 64 reviews</p>
+      </div>
+      <div class="card-body">
+        <p class="card-specs">4 bedrooms · 1.5 baths · 8 guests · Entire home</p>
+        <div class="card-tags">
+          <span class="tag">🔥 Firepit</span>
+          <span class="tag">🚴 Near rail trail</span>
+          <span class="tag">🌊 7 min to beach</span>
+          <span class="tag">🍳 Full kitchen</span>
+          <span class="tag tag-warn">🐾 Pet policy TBD</span>
+        </div>
+        <div class="card-price">
+          <div class="price-row"><span>Per family</span><span class="price-val" id="fv-pfam">$739</span></div>
+          <div class="price-row"><span>Per night / family</span><span class="price-val" id="fv-pnight">$370</span></div>
+          <div class="price-total" id="fv-ptotal">$1,478 total for 2 nights · split 2 ways</div>
+        </div>
+        <div id="fv-unavail" style="display:none;" class="unavail-notice"></div>
+        <div class="card-actions">
+          <div class="vote-row">
+            <span class="vote-label">Vote:</span>
+            <button class="vote-btn" id="fv-v1" onclick="toggleVote('fv',1)">Fam 1</button>
+            <button class="vote-btn" id="fv-v2" onclick="toggleVote('fv',2)">Fam 2</button>
+            <button class="vote-btn" id="fv-v3" onclick="toggleVote('fv',3)">Fam 3</button>
+            <span class="vote-tally" id="fv-tally"></span>
+          </div>
+          <div class="card-footer">
+            <a href="https://www.airbnb.com/rooms/10610406" target="_blank" class="btn-book">View on Airbnb →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Time & Tide -->
+    <div class="card" id="card-tt">
+      <img class="card-photo" src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-600580733613962388/original/855a7bc4-0e5f-4330-904e-68edcfa3af64.jpeg?im_w=720" alt="Time &amp; Tide">
+      <div class="card-header">
+        <p class="card-location">Yarmouth, MA</p>
+        <p class="card-name">Time &amp; Tide</p>
+        <p class="card-rating">⭐ 4.47 · 34 reviews</p>
+      </div>
+      <div class="card-body">
+        <p class="card-specs">3 bedrooms · 2 baths · 6 guests · Entire home</p>
+        <div class="card-tags">
+          <span class="tag tag-dog">🐾 Dog OK (+$45/night)</span>
+          <span class="tag">🚣 2 kayaks included</span>
+          <span class="tag">🔥 Firepit</span>
+          <span class="tag">🏖️ 3 min to private beach</span>
+          <span class="tag">🍖 Gas grill</span>
+        </div>
+        <div class="card-price">
+          <div class="price-row"><span>Per family</span><span class="price-val" id="tt-pfam">$745</span></div>
+          <div class="price-row"><span>Per night / family</span><span class="price-val" id="tt-pnight">$373</span></div>
+          <div class="price-total" id="tt-ptotal">$1,489 total for 2 nights · split 2 ways</div>
+        </div>
+        <div id="tt-unavail" style="display:none;" class="unavail-notice"></div>
+        <div class="card-actions">
+          <div class="vote-row">
+            <span class="vote-label">Vote:</span>
+            <button class="vote-btn" id="tt-v1" onclick="toggleVote('tt',1)">Fam 1</button>
+            <button class="vote-btn" id="tt-v2" onclick="toggleVote('tt',2)">Fam 2</button>
+            <button class="vote-btn" id="tt-v3" onclick="toggleVote('tt',3)">Fam 3</button>
+            <span class="vote-tally" id="tt-tally"></span>
+          </div>
+          <div class="card-footer">
+            <a href="https://www.airbnb.com/rooms/600580733613962388" target="_blank" class="btn-book">View on Airbnb →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. The Salty Doors -->
+    <div class="card" id="card-sd">
+      <img class="card-photo" src="https://a0.muscache.com/im/pictures/hosting/Hosting-1096207857239256683/original/b2b04ec4-0aaa-4855-a06f-4eaab0ebced0.jpeg?im_w=720" alt="The Salty Doors">
+      <div class="card-header">
+        <div class="card-badges">
+          <span class="badge badge-red">Top pick</span>
+          <span class="badge badge-peach">4.97 · 77 reviews</span>
+        </div>
+        <p class="card-location">Brewster, MA</p>
+        <p class="card-name">The Salty Doors</p>
+        <p class="card-rating">⭐ 4.97 · 77 reviews · Guest favorite</p>
+      </div>
+      <div class="card-body">
+        <p class="card-specs">4 bedrooms · 3 baths · 8 guests (max 6 adults) · Entire home</p>
+        <div class="card-tags">
+          <span class="tag tag-dog">🐾 Dog OK (+$30/night)</span>
+          <span class="tag">🛏️ 2 king beds</span>
+          <span class="tag">🔥 Outdoor firepit</span>
+          <span class="tag">🚴 Near rail trail</span>
+          <span class="tag">🏖️ Near Paine's Creek Beach</span>
+          <span class="tag">🛁 3 full baths</span>
+        </div>
+        <div class="card-price">
+          <div class="price-row"><span>Per family</span><span class="price-val" id="sd-pfam">$916</span></div>
+          <div class="price-row"><span>Per night / family</span><span class="price-val" id="sd-pnight">$458</span></div>
+          <div class="price-total" id="sd-ptotal">$1,832 total for 2 nights · split 2 ways</div>
+        </div>
+        <div class="card-actions">
+          <div class="vote-row">
+            <span class="vote-label">Vote:</span>
+            <button class="vote-btn" id="sd-v1" onclick="toggleVote('sd',1)">Fam 1</button>
+            <button class="vote-btn" id="sd-v2" onclick="toggleVote('sd',2)">Fam 2</button>
+            <button class="vote-btn" id="sd-v3" onclick="toggleVote('sd',3)">Fam 3</button>
+            <span class="vote-tally" id="sd-tally"></span>
+          </div>
+          <div class="card-footer">
+            <a href="https://www.airbnb.com/rooms/1096207857239256683" target="_blank" class="btn-book">View on Airbnb →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Sailor's Spirit -->
+    <div class="card" id="card-ss">
+      <img class="card-photo" src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-762263304974677398/original/e6f9f3e9-cd00-4af1-bf37-f0873155a97e.jpeg?im_w=720" alt="Sailor's Spirit">
+      <div class="card-header">
+        <p class="card-location">Yarmouth, MA</p>
+        <p class="card-name">Sailor's Spirit</p>
+        <p class="card-rating">⭐ 4.67 · 30 reviews</p>
+      </div>
+      <div class="card-body">
+        <p class="card-specs">3 bedrooms · 2 baths · 7 guests · Entire home</p>
+        <div class="card-tags">
+          <span class="tag tag-dog">🐾 Dog OK (+$45/night)</span>
+          <span class="tag">🏖️ 3 min walk to beach</span>
+          <span class="tag">🍖 Propane grill</span>
+          <span class="tag">🏡 Large yard</span>
+          <span class="tag">🚿 Outdoor shower</span>
+        </div>
+        <div class="card-price">
+          <div class="price-row"><span>Per family</span><span class="price-val" id="ss-pfam">$994</span></div>
+          <div class="price-row"><span>Per night / family</span><span class="price-val" id="ss-pnight">$497</span></div>
+          <div class="price-total" id="ss-ptotal">$1,987 total for 2 nights · split 2 ways</div>
+        </div>
+        <div id="ss-unavail" style="display:none;" class="unavail-notice"></div>
+        <div class="card-actions">
+          <div class="vote-row">
+            <span class="vote-label">Vote:</span>
+            <button class="vote-btn" id="ss-v1" onclick="toggleVote('ss',1)">Fam 1</button>
+            <button class="vote-btn" id="ss-v2" onclick="toggleVote('ss',2)">Fam 2</button>
+            <button class="vote-btn" id="ss-v3" onclick="toggleVote('ss',3)">Fam 3</button>
+            <span class="vote-tally" id="ss-tally"></span>
+          </div>
+          <div class="card-footer">
+            <a href="https://www.airbnb.com/rooms/762263304974677398" target="_blank" class="btn-book">View on Airbnb →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. Sunroom + Spacious Deck -->
+    <div class="card" id="card-su">
+      <img class="card-photo" src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-1040457455666110587/original/ee0fcdb9-dd15-4bc1-9462-3da206980f29.jpeg?im_w=720" alt="Sunroom + Spacious Deck">
+      <div class="card-header">
+        <div class="card-badges">
+          <span class="badge badge-green">Rare find</span>
+        </div>
+        <p class="card-location">Dennis, MA</p>
+        <p class="card-name">Sunroom + Spacious Deck</p>
+        <p class="card-rating">⭐ 4.92 · 12 reviews</p>
+      </div>
+      <div class="card-body">
+        <p class="card-specs">3 bedrooms · 2 baths · 8 guests · Entire home</p>
+        <div class="card-tags">
+          <span class="tag">🌅 Sunroom</span>
+          <span class="tag">🏖️ 8 min to Mayflower Beach</span>
+          <span class="tag">🍳 Full kitchen</span>
+          <span class="tag tag-warn">🐾 Pet policy TBD</span>
+        </div>
+        <div class="card-price">
+          <div class="price-row"><span>Per family</span><span class="price-val" id="su-pfam">$1,046</span></div>
+          <div class="price-row"><span>Per night / family</span><span class="price-val" id="su-pnight">$523</span></div>
+          <div class="price-total" id="su-ptotal">$2,092 total for 2 nights · split 2 ways</div>
+        </div>
+        <div id="su-unavail" style="display:none;" class="unavail-notice"></div>
+        <div class="card-actions">
+          <div class="vote-row">
+            <span class="vote-label">Vote:</span>
+            <button class="vote-btn" id="su-v1" onclick="toggleVote('su',1)">Fam 1</button>
+            <button class="vote-btn" id="su-v2" onclick="toggleVote('su',2)">Fam 2</button>
+            <button class="vote-btn" id="su-v3" onclick="toggleVote('su',3)">Fam 3</button>
+            <span class="vote-tally" id="su-tally"></span>
+          </div>
+          <div class="card-footer">
+            <a href="https://www.airbnb.com/rooms/1040457455666110587" target="_blank" class="btn-book">View on Airbnb →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /listings-grid -->
+
+  <p style="font-size:11px; color:var(--light); margin-top:20px; line-height:1.7;">
+    * Prices are pre-tax Airbnb totals for Jul 2–4, 2026. Airbnb service fees &amp; taxes (~14–18%) not included. Dog fees calculated at 2 nights where applicable.
+  </p>
+</div>
+
+<hr class="div">
+
+<!-- ─── MAP ─── -->
+<div class="section" style="padding-bottom: 24px;">
+  <span class="section-label">On the map</span>
+  <h2 class="section-title">Everything in one place</h2>
+  <p class="section-desc">Airbnb stays, restaurants, grocery stores, beaches and trails — all plotted across the Cape. Click any pin for details.</p>
+</div>
+<div style="position:relative;">
+  <div id="listings-map" style="width:100%; height:480px;"></div>
+  <div style="position:absolute;bottom:20px;right:10px;z-index:999;background:rgba(255,255,255,0.96);border-radius:12px;padding:12px 14px;font-family:'Poppins',sans-serif;font-size:11px;box-shadow:0 2px 12px rgba(0,0,0,0.15);pointer-events:none;min-width:160px;">
+    <div style="font-weight:700;margin-bottom:8px;color:#0D2137;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;">Map Key</div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+      <span style="background:#0D2137;color:#fff;font-size:9px;font-weight:700;padding:2px 8px;border-radius:100px;white-space:nowrap;">$$/fam</span>
+      <span style="color:#444;">Airbnb stays</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+      <span style="width:20px;height:20px;background:#E8365D;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">🍽️</span>
+      <span style="color:#444;">Restaurants & food</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+      <span style="width:20px;height:20px;background:#FF9F6B;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">🛒</span>
+      <span style="color:#444;">Grocery stores</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span style="width:20px;height:20px;background:#0EA5E9;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">🏖️</span>
+      <span style="color:#444;">Activities & beaches</span>
+    </div>
+  </div>
+</div>
+
+<hr class="div">
+
+<!-- ─── ACTIVITIES ─── -->
+<div class="section">
+  <span class="section-label">What we're doing</span>
+  <h2 class="section-title">The itinerary</h2>
+  <p class="section-desc">From bikes on the Rail Trail to sunset BBQs — here's what's on the agenda.</p>
+
+  <div class="activities-grid">
+
+    <div class="activity-card">
+      <span class="activity-icon">🚴</span>
+      <p class="activity-name">Cape Cod Rail Trail</p>
+      <p class="activity-detail">22+ miles of paved trail through the heart of the Cape. Flat, scenic, and perfect for all ages. Rent bikes right at the trailhead — <a href="https://www.denniscyclecapecod.com/" target="_blank" style="color:var(--cherry);font-weight:600;">Dennis Cycle Center</a> has adult rentals, kids bikes, and trail-a-bikes for toddlers. Book ahead for July 4th weekend.</p>
+      <span class="activity-tag">Must-do</span>
+    </div>
+
+    <div class="activity-card">
+      <span class="activity-icon">⛳</span>
+      <p class="activity-name">Mini Golf · Pirate's Cove</p>
+      <p class="activity-detail">Classic Cape Cod mini golf right in Yarmouth — two courses, pirate theme, perfect for toddlers and competitive adults alike. <a href="https://www.piratescove.net/south-yarmouth-massachusetts/" target="_blank" style="color:var(--cherry);font-weight:600;">See pricing at Pirate's Cove →</a></p>
+      <span class="activity-tag">Family fun</span>
+    </div>
+
+    <div class="activity-card">
+      <span class="activity-icon">🔥</span>
+      <p class="activity-name">BBQ Night at the Airbnb</p>
+      <p class="activity-detail">Pick up fresh lobster, clams, and fish from <a href="https://maps.app.goo.gl/search/Andreas+West+Yarmouth+Fish+Lobster" target="_blank" style="color:var(--cherry);font-weight:600;">Andrea's West Yarmouth Fish & Lobster</a>, fire up the grill, and spend the evening together. Most listings include a grill and outdoor seating.</p>
+      <span class="activity-tag">Group dinner</span>
+    </div>
+
+    <div class="activity-card">
+      <span class="activity-icon">🏖️</span>
+      <p class="activity-name">Mayflower Beach</p>
+      <p class="activity-detail">One of the Cape's most beautiful bayside beaches in Dennis — calm, shallow water that's perfect for toddlers. Closest listing: <strong>Sunroom + Spacious Deck</strong> is just 8 min away.</p>
+      <span class="activity-tag">Beach day</span>
+    </div>
+
+    <div class="activity-card">
+      <span class="activity-icon">🍦</span>
+      <p class="activity-name">Local Ice Cream Shops</p>
+      <p class="activity-detail">Cape Cod is famous for its old-school creameries. Must-try: <strong>black raspberry ice cream</strong> — it's a Cape staple you'll find at nearly every shop on the strip.</p>
+      <span class="activity-tag">Must try</span>
+    </div>
+
+    <div class="activity-card">
+      <span class="activity-icon">🛍️</span>
+      <p class="activity-name">Downtown Hyannis on Main St</p>
+      <p class="activity-detail">Stroll the main drag in Hyannis for bakeries, boutiques, ice cream, and waterfront views. Easy half-day stop from most listings.</p>
+      <span class="activity-tag">Shopping &amp; eats</span>
+    </div>
+
+  </div>
+</div>
+
+<hr class="div">
+
+<!-- ─── FOOD ─── -->
+<div class="section" style="background: var(--cream); max-width: 100%; padding: 64px 24px;">
+  <div style="max-width: 900px; margin: 0 auto;">
+    <span class="section-label">Where we're eating</span>
+    <h2 class="section-title">Food &amp; dining</h2>
+    <p class="section-desc">Food options</p>
+
+    <div class="food-grid">
+
+      <div class="food-card">
+        <span class="food-icon">🦞</span>
+        <p class="food-name">Andrea's West Yarmouth Fish &amp; Lobster</p>
+        <p class="food-detail">Local seafood market for fresh lobster, clams &amp; fish. Pick up on arrival day and cook it right at the Airbnb — perfect for a big group BBQ night.</p>
+      </div>
+
+      <div class="food-card">
+        <span class="food-icon">☕</span>
+        <p class="food-name"><a href="https://www.mariner.cafe/" target="_blank" style="color: var(--navy); text-decoration: underline; text-decoration-color: var(--peach);">Mariner Cafe</a></p>
+        <p class="food-detail">Cozy café right on Main St in Hyannis. Great for morning coffee, pastries, and a quick bite before hitting the beach or the Rail Trail.</p>
+      </div>
+
+      <div class="food-card">
+        <span class="food-icon">🦞</span>
+        <p class="food-name">The Skipper Restaurant &amp; Chowder House</p>
+        <p class="food-detail">Classic Cape seafood spot with ocean views right across the street — and a playground across the way for the toddlers. Perfect for a laid-back family dinner.</p>
+      </div>
+
+      <div class="food-card">
+        <span class="food-icon">🛒</span>
+        <p class="food-name">Grocery Stores for Home Cooking</p>
+        <p class="food-detail">Stock up for Airbnb breakfasts, snacks &amp; easy meals: <strong>Whole Foods</strong>, <strong>Trader Joe's</strong>, and <strong>Stop &amp; Shop</strong> are all on the Cape. Great for toddler food, coffee, and morning runs.</p>
+      </div>
+
+
+    </div>
+  </div>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <p class="footer-logo">Pack <span>&amp;</span> Play</p>
+  <p class="footer-sub">Travel Planning</p>
+  <p class="footer-note">Cape Cod · July 4th Weekend 2026 · Questions? Reach out to Amanda.</p>
+</footer>
+
+<script>
+  // ── PRICING DATA ──
+  // hide: true in option b = card hidden when showing 3-family view (too tight)
+  var data = {
+    h:  { a: { total: 1113, dog: 0, split: 2, avail: true,  warn: '',    hide: false },
+           b: { total: 1113, dog: 0, split: 3, avail: true,  warn: '⚠️ 6 guests max — very tight for 3 families. 1 bath.', hide: true } },
+    ya: { a: { total: 1436, dog: 0, split: 2, avail: true,  warn: '',    hide: false },
+           b: { total: 1436, dog: 0, split: 3, avail: true,  warn: '⚠️ 6 guests max — tight for 6 adults + 2 toddlers', hide: true } },
+    fv: { a: { total: 1478, dog: 0, split: 2, avail: true,  warn: '',    hide: false },
+           b: { total: 1478, dog: 0, split: 3, avail: true,  warn: '⚠️ Confirm pet policy with host before booking', hide: false } },
+    tt: { a: { total: 1489, dog: 0, split: 2, avail: true,  warn: '',    hide: false },
+           b: { total: 1489, dog: 0, split: 3, avail: false, warn: '❌ 6 guests max — not enough room for 3 families', hide: true } },
+    sd: { a: { total: 1832, dog: 0,  split: 2, avail: true, warn: '',    hide: false },
+           b: { total: 1832, dog: 60, split: 3, avail: true, warn: '',    hide: false } },
+    ss: { a: { total: 1987, dog: 0,  split: 2, avail: true, warn: '',    hide: false },
+           b: { total: 1987, dog: 90, split: 3, avail: true, warn: '⚠️ 7 guest max — tight for 6 adults + 2 toddlers', hide: true } },
+    su: { a: { total: 2092, dog: 0, split: 2, avail: true,  warn: '',    hide: false },
+           b: { total: 2092, dog: 0, split: 3, avail: true,  warn: '⚠️ Confirm pet policy with host before booking', hide: false } }
+  };
+
+  var currentOpt = 'a';
+  // votes: { [id]: { 1: bool, 2: bool, 3: bool } }
+  var votes = JSON.parse(localStorage.getItem('cc-votes') || '{}');
+
+  function fmt(n) {
+    return '$' + Math.round(n).toLocaleString();
+  }
+
+  function updatePrices(opt) {
+    currentOpt = opt;
+    var hiddenCount = 0;
+
+    Object.keys(data).forEach(function(id) {
+      var d = data[id][opt];
+      var card = document.getElementById('card-' + id);
+
+      // Show/hide card based on tightness for option b
+      if (d.hide) {
+        card.style.display = 'none';
+        hiddenCount++;
+      } else {
+        card.style.display = '';
+      }
+
+      // Update prices
+      var total = d.total + (d.dog || 0);
+      var perFam = total / d.split;
+      var perNight = perFam / 2;
+
+      document.getElementById(id + '-pfam').textContent   = fmt(perFam);
+      document.getElementById(id + '-pnight').textContent = fmt(perNight);
+      document.getElementById(id + '-ptotal').textContent =
+        fmt(total) + ' total for 2 nights · split ' + d.split + ' ways' +
+        (d.dog ? ' (incl. $' + d.dog + ' dog fee)' : '');
+
+      var unavail = document.getElementById(id + '-unavail');
+      if (unavail) {
+        unavail.style.display = d.warn ? 'block' : 'none';
+        unavail.textContent   = d.warn;
+      }
+    });
+
+    // Show/hide hidden-listings notice
+    var notice = document.getElementById('hidden-notice');
+    if (hiddenCount > 0) {
+      notice.style.display = 'block';
+      document.getElementById('hidden-count').textContent = hiddenCount;
+    } else {
+      notice.style.display = 'none';
+    }
+  }
+
+  function setOption(opt, btn) {
+    document.querySelectorAll('.toggle-btn').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    var note = document.getElementById('toggle-note');
+    if (opt === 'a') {
+      note.textContent = 'Families 1 & 2 · 4 adults + 2 toddlers';
+    } else {
+      note.textContent = 'All 3 families · 6 adults + 2 toddlers + dog';
+    }
+    updatePrices(opt);
+  }
+
+  // ── VOTING ──
+  function toggleVote(id, fam) {
+    if (!votes[id]) votes[id] = { 1: false, 2: false, 3: false };
+    votes[id][fam] = !votes[id][fam];
+    localStorage.setItem('cc-votes', JSON.stringify(votes));
+    renderVotes(id);
+  }
+
+  function renderVotes(id) {
+    var v = votes[id] || { 1: false, 2: false, 3: false };
+    [1, 2, 3].forEach(function(fam) {
+      var btn = document.getElementById(id + '-v' + fam);
+      if (btn) {
+        btn.classList.toggle('voted', !!v[fam]);
+      }
+    });
+    var count = [v[1], v[2], v[3]].filter(Boolean).length;
+    var tally = document.getElementById(id + '-tally');
+    if (tally) {
+      if (count === 0) {
+        tally.textContent = '';
+      } else if (count === 1) {
+        tally.textContent = '· 1 family in';
+      } else {
+        tally.textContent = '· ' + count + ' families in ❤️';
+      }
+    }
+  }
+
+  // ── INIT ──
+  window.addEventListener('DOMContentLoaded', function() {
+    // Restore votes from localStorage
+    Object.keys(data).forEach(function(id) {
+      renderVotes(id);
+    });
+    // Set initial prices
+    updatePrices('a');
+  });
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+  // ── MAP ──
+  var mapListings = [
+    { id: 'h',  lat: 41.7028, lng: -70.2367, name: "Heather's Cottage",            town: "Yarmouth",      price: "$557/fam",   url: "https://www.airbnb.com/rooms/33245821" },
+    { id: 'ya', lat: 41.6538, lng: -70.2511, name: "The Yarmouth Anchor",           town: "West Yarmouth", price: "$718/fam",   url: "https://www.airbnb.com/rooms/1442005255821207503" },
+    { id: 'fv', lat: 41.7358, lng: -70.2012, name: "Cape Cod Family Vacation Home", town: "Dennis",        price: "$739/fam",   url: "https://www.airbnb.com/rooms/10610406" },
+    { id: 'tt', lat: 41.6962, lng: -70.2433, name: "Time & Tide",                   town: "Yarmouth",      price: "$745/fam",   url: "https://www.airbnb.com/rooms/600580733613962388" },
+    { id: 'sd', lat: 41.7648, lng: -70.0877, name: "The Salty Doors",               town: "Brewster",      price: "$916/fam",   url: "https://www.airbnb.com/rooms/1096207857239256683" },
+    { id: 'ss', lat: 41.6601, lng: -70.2339, name: "Sailor's Spirit",               town: "Yarmouth",      price: "$994/fam",   url: "https://www.airbnb.com/rooms/762263304974677398" },
+    { id: 'su', lat: 41.7302, lng: -70.1898, name: "Sunroom + Spacious Deck",       town: "Dennis",        price: "$1,046/fam", url: "https://www.airbnb.com/rooms/1040457455666110587" },
+  ];
+
+  var mapRestaurants = [
+    { lat: 41.6519, lng: -70.2836, emoji: '☕', name: "Mariner Cafe",                    desc: "Coffee & pastries · Main St, Hyannis" },
+    { lat: 41.6436, lng: -70.1769, emoji: '🦞', name: "The Skipper Restaurant",           desc: "Chowder house · ocean views · playground across the street" },
+    { lat: 41.6571, lng: -70.2504, emoji: '🐟', name: "Andrea's Fish & Lobster",          desc: "Fresh seafood market · West Yarmouth" },
+  ];
+
+  var mapStores = [
+    { lat: 41.6628, lng: -70.3055, emoji: '🛒', name: "Whole Foods",   desc: "Iyannough Rd, Hyannis" },
+    { lat: 41.6569, lng: -70.2931, emoji: '🛒', name: "Trader Joe's",  desc: "Iyannough Rd, Hyannis" },
+    { lat: 41.6603, lng: -70.2995, emoji: '🛒', name: "Stop & Shop",   desc: "Iyannough Rd, Hyannis" },
+  ];
+
+  var mapActivities = [
+    { lat: 41.7076, lng: -70.1858, emoji: '🚴', name: "Cape Cod Rail Trail",   desc: "22+ miles of paved trail · Dennis trailhead" },
+    { lat: 41.6521, lng: -70.2842, emoji: '🛍️', name: "Hyannis Main Street",   desc: "Shopping, dining, waterfront & Mariner Cafe" },
+    { lat: 41.7558, lng: -70.2008, emoji: '🏖️', name: "Mayflower Beach",        desc: "Dennis · calm shallow water · great for toddlers" },
+  ];
+
+  var isMobile = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+  var map = L.map('listings-map', {
+    scrollWheelZoom: false,
+    dragging: !isMobile,
+    tap: false
+  }).setView([41.700, -70.22], 11);
+
+  // On mobile: tap map to enable dragging, show hint
+  if (isMobile) {
+    var hint = document.createElement('div');
+    hint.style.cssText = 'position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(13,33,55,0.75);color:#fff;font-family:Poppins,sans-serif;font-size:13px;font-weight:600;padding:10px 18px;border-radius:100px;pointer-events:none;z-index:999;transition:opacity 0.3s;white-space:nowrap;';
+    hint.textContent = '👆 Tap to interact with map';
+    document.querySelector('#listings-map').parentElement.style.position = 'relative';
+    document.querySelector('#listings-map').parentElement.appendChild(hint);
+    map.getContainer().addEventListener('click', function() {
+      map.dragging.enable();
+      hint.style.opacity = '0';
+      setTimeout(function() { hint.remove(); }, 400);
+    }, { once: true });
+  }
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    maxZoom: 18
+  }).addTo(map);
+
+  // Small circle icon — emoji inside, tooltip shows name on hover
+  function makePin(emoji, bgColor, size) {
+    size = size || 32;
+    var half = size / 2;
+    var fs = Math.round(size * 0.48);
+    return L.divIcon({
+      className: '',
+      html: '<div style="width:' + size + 'px;height:' + size + 'px;border-radius:50%;background:' + bgColor
+        + ';border:2.5px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.28);display:flex;align-items:center;justify-content:center;font-size:' + fs + 'px;cursor:pointer;">'
+        + emoji + '</div>',
+      iconSize: [size, size],
+      iconAnchor: [half, half]
+    });
+  }
+
+  // Numbered home pin for Airbnb listings
+  function makeListingPin(num) {
+    return L.divIcon({
+      className: '',
+      html: '<div style="display:flex;flex-direction:column;align-items:center;gap:0;">'
+        + '<div style="width:34px;height:34px;border-radius:50%;background:#0D2137;border:2.5px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;cursor:pointer;">'
+        + '<span style="font-family:Poppins,sans-serif;font-size:13px;font-weight:700;color:#fff;">' + num + '</span>'
+        + '</div>'
+        + '<div style="width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid #0D2137;margin-top:-1px;"></div>'
+        + '</div>',
+      iconSize: [34, 41],
+      iconAnchor: [17, 41]
+    });
+  }
+
+  function popupHtml(title, subtitle) {
+    return '<div style="font-family:Poppins,sans-serif;min-width:160px;max-width:200px;">'
+      + '<div style="font-weight:700;font-size:13px;color:#0D2137;margin-bottom:4px;">' + title + '</div>'
+      + '<div style="font-size:11px;color:#666;line-height:1.5;">' + subtitle + '</div>'
+      + '</div>';
+  }
+
+  var bounds = [];
+
+  // Airbnb listings — numbered circles, tooltip + popup
+  mapListings.forEach(function(l, i) {
+    bounds.push([l.lat, l.lng]);
+    var marker = L.marker([l.lat, l.lng], { icon: makeListingPin(i + 1) }).addTo(map);
+    marker.bindTooltip(l.name + ' · ' + l.price, { direction: 'top', offset: [0, -20], className: '' });
+    marker.bindPopup(
+      '<div style="font-family:Poppins,sans-serif;min-width:190px;">'
+      + '<div style="font-weight:700;font-size:13px;color:#0D2137;margin-bottom:2px;">' + l.name + '</div>'
+      + '<div style="font-size:11px;color:#888;margin-bottom:6px;">📍 ' + l.town + ', MA</div>'
+      + '<div style="font-size:14px;font-weight:700;color:#E8365D;margin-bottom:10px;">' + l.price + ' · 2 nights</div>'
+      + '<a href="' + l.url + '" target="_blank" style="background:#E8365D;color:#fff;font-family:Poppins,sans-serif;font-size:11px;font-weight:600;padding:5px 12px;border-radius:6px;text-decoration:none;display:inline-block;">View on Airbnb →</a>'
+      + '</div>'
+    );
+    marker.on('click', function() {
+      document.querySelectorAll('.card').forEach(function(c) { c.style.outline = ''; });
+      var card = document.getElementById('card-' + l.id);
+      if (card) {
+        card.style.outline = '3px solid #E8365D';
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(function() { card.style.outline = ''; }, 2200);
+      }
+    });
+  });
+
+  // Restaurants — red dots (z-index above Airbnb pins)
+  mapRestaurants.forEach(function(r) {
+    bounds.push([r.lat, r.lng]);
+    L.marker([r.lat, r.lng], { icon: makePin(r.emoji, '#E8365D', 30), zIndexOffset: 500 })
+      .addTo(map)
+      .bindTooltip(r.name, { direction: 'top', offset: [0, -16] })
+      .bindPopup(popupHtml(r.name, r.desc));
+  });
+
+  // Grocery stores — peach dots
+  mapStores.forEach(function(s) {
+    bounds.push([s.lat, s.lng]);
+    L.marker([s.lat, s.lng], { icon: makePin(s.emoji, '#FF9F6B', 30), zIndexOffset: 500 })
+      .addTo(map)
+      .bindTooltip(s.name, { direction: 'top', offset: [0, -16] })
+      .bindPopup(popupHtml(s.name, s.desc));
+  });
+
+  // Activities & beaches — blue dots (highest z-index so they're never buried)
+  mapActivities.forEach(function(a) {
+    bounds.push([a.lat, a.lng]);
+    L.marker([a.lat, a.lng], { icon: makePin(a.emoji, '#0EA5E9', 30), zIndexOffset: 1000 })
+      .addTo(map)
+      .bindTooltip(a.name, { direction: 'top', offset: [0, -16] })
+      .bindPopup(popupHtml(a.name, a.desc));
+  });
+
+  // Fit all pins
+  if (bounds.length) map.fitBounds(bounds, { padding: [40, 50] });
+</script>
+</body>
+</html>
