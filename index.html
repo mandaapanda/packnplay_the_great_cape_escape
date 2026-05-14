@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Great Cape Escape · July 4th 2026</title>
+  <title>The Great Cape Escape · Labor Day 2026</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
   <style>
@@ -522,15 +522,15 @@
 <header class="hero">
   <p class="hero-label">Pack &amp; Play · Trip Planning</p>
   <h1 class="hero-title">The Great Cape Escape</h1>
-  <p class="hero-sub">July 2 – 4, 2026 · Cape Cod, MA</p>
+  <p class="hero-sub">Sept 3 – 5, 2026 · Cape Cod, MA</p>
   <div class="hero-divider"></div>
-  <p class="hero-tagline">Up to three families. Two nights. One epic July 4th weekend on the Cape.</p>
+  <p class="hero-tagline">Up to three families. Two nights. One epic Labor Day weekend on the Cape.</p>
 </header>
 
 <!-- ─── STATS STRIP ─── -->
 <div class="stats">
   <div class="stats-inner">
-    <div class="stat"><span class="stat-icon">📅</span> Jul 2 – Jul 4, 2026</div>
+    <div class="stat"><span class="stat-icon">📅</span> Sept 3 – Sept 5, 2026</div>
     <div class="stat"><span class="stat-icon">👨‍👩‍👧</span> Up to 3 families · 6 adults · 2 toddlers</div>
     <div class="stat"><span class="stat-icon">🐾</span> Dog-friendly options available</div>
     <div class="stat"><span class="stat-icon">🌊</span> Cape Cod, Massachusetts</div>
@@ -541,7 +541,7 @@
 <div class="section">
   <span class="section-label">Where we're staying</span>
   <h2 class="section-title">Pick your stay</h2>
-  <p class="section-desc">Seven options across the Cape — all available Jul 2–4. Toggle below to see the cost split per family.</p>
+  <p class="section-desc">Six options across the Cape — all available Sept 3–5. Toggle below to see the cost split per family.</p>
 
   <!-- Pricing toggle -->
   <div class="toggle-wrap">
@@ -559,76 +559,146 @@
 
   <div class="listings-grid" id="listings">
 
-    <!-- 1. Heather's Cottage -->
-    <div class="card" id="card-h">
+    <!-- 1. Family Beach Retreat · $371/fam -->
+    <div class="card" id="card-fb">
       <div style="position:relative;">
-        <img class="card-photo" src="https://a0.muscache.com/im/pictures/miso/Hosting-33245821/original/45994de6-17ba-4d65-8e19-ad1834ed0516.jpeg?im_w=720" alt="Heather's Cottage">
+        <img class="card-photo" src="https://a0.muscache.com/im/pictures/hosting/Hosting-1672640168005780707/original/acb99c27-c0c7-4620-827f-0eb25d46b9fb.png?im_w=720" alt="Family Beach Retreat">
         <span class="option-pill">Option 1</span>
       </div>
       <div class="card-header">
         <div class="card-badges">
           <span class="badge badge-red">Best value</span>
-          <span class="badge badge-green">Guest favorite</span>
         </div>
-        <p class="card-location">Yarmouth, MA</p>
-        <p class="card-name">Heather's Cottage</p>
-        <p class="card-rating">⭐ 4.92 · 169 reviews</p>
+        <p class="card-location">Dennis, MA</p>
+        <p class="card-name">Family Beach Retreat</p>
+        <p class="card-rating">⭐ Dennis, MA</p>
       </div>
       <div class="card-body">
-        <p class="card-specs">3 bedrooms · 1 bath · 6 guests · Entire cottage</p>
+        <p class="card-specs">3 bedrooms · 1 bath · 6 guests · Entire home</p>
         <div class="card-tags">
-          <span class="tag">🐾 Pets allowed</span>
-          <span class="tag">🏡 Private backyard</span>
-          <span class="tag">🌊 &lt;2 mi to beach</span>
-          <span class="tag">⭐ Rare find</span>
+          <span class="tag">🏖️ Minutes to beaches</span>
+          <span class="tag">🚴 Near rail trail</span>
+          <span class="tag">🍳 Full kitchen</span>
           <span class="tag tag-warn">⚠️ 1 bathroom</span>
-          <span class="tag tag-warn">⚠️ No linens (+$375)</span>
         </div>
         <div class="card-price">
-          <div class="price-row"><span>Per family</span><span class="price-val" id="h-pfam">$557</span></div>
-          <div class="price-row"><span>Per night / family</span><span class="price-val" id="h-pnight">$278</span></div>
-          <div class="price-total" id="h-ptotal">$1,113 total for 2 nights · split 2 ways</div>
+          <div class="price-row"><span>Per family</span><span class="price-val" id="fb-pfam">$371</span></div>
+          <div class="price-row"><span>Per night / family</span><span class="price-val" id="fb-pnight">$186</span></div>
+          <div class="price-total" id="fb-ptotal">$742 total for 2 nights · split 2 ways</div>
         </div>
-        <div id="h-unavail" style="display:none;" class="unavail-notice"></div>
+        <div id="fb-unavail" style="display:none;" class="unavail-notice"></div>
         <div class="card-actions">
           <p class="vote-cta">💬 Like this one? Text the group chat!</p>
           <div class="card-footer">
-            <a href="https://www.airbnb.com/rooms/33245821" target="_blank" class="btn-book">View on Airbnb →</a>
+            <a href="https://www.airbnb.com/rooms/1672640168005780707" target="_blank" class="btn-book">View on Airbnb →</a>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 2. Yarmouth Anchor -->
-    <div class="card" id="card-ya">
+    <!-- 2. Colorful Coastal Cottage · $411/fam -->
+    <div class="card" id="card-cc">
       <div style="position:relative;">
-        <img class="card-photo" src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-1442005255821207503/original/7e432053-2f25-4cc4-a206-0be4ae5842c6.jpeg?im_w=720" alt="The Yarmouth Anchor">
+        <img class="card-photo" src="https://a0.muscache.com/im/pictures/hosting/Hosting-1090478277082572803/original/e0cd6310-c102-4faa-abd1-b3c377534e03.jpeg?im_w=720" alt="Colorful Coastal Cottage">
         <span class="option-pill">Option 2</span>
       </div>
       <div class="card-header">
         <div class="card-badges">
-          <span class="badge badge-green">Dog friendly</span>
+          <span class="badge badge-peach">🏷️ Discounted</span>
         </div>
-        <p class="card-location">West Yarmouth, MA</p>
-        <p class="card-name">The Yarmouth Anchor</p>
-        <p class="card-rating">⭐ 4.56 · 9 reviews</p>
+        <p class="card-location">Yarmouth, MA</p>
+        <p class="card-name">Colorful Coastal Cottage</p>
+        <p class="card-rating">⭐ Yarmouth, MA</p>
+      </div>
+      <div class="card-body">
+        <p class="card-specs">3 bedrooms · 1 bath · 6 guests · Entire home</p>
+        <div class="card-tags">
+          <span class="tag">🎨 Bright & colorful interiors</span>
+          <span class="tag">🌊 Near Yarmouth beaches</span>
+          <span class="tag">🍳 Full kitchen</span>
+          <span class="tag tag-warn">⚠️ 1 bathroom</span>
+        </div>
+        <div class="card-price">
+          <div class="price-row"><span>Per family</span><span class="price-val" id="cc-pfam">$411</span></div>
+          <div class="price-row"><span>Per night / family</span><span class="price-val" id="cc-pnight">$206</span></div>
+          <div class="price-total" id="cc-ptotal">$822 total for 2 nights · split 2 ways</div>
+        </div>
+        <div id="cc-unavail" style="display:none;" class="unavail-notice"></div>
+        <div class="card-actions">
+          <p class="vote-cta">💬 Like this one? Text the group chat!</p>
+          <div class="card-footer">
+            <a href="https://www.airbnb.com/rooms/1090478277082572803" target="_blank" class="btn-book">View on Airbnb →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Marie's Whispering Swan · $485/fam -->
+    <div class="card" id="card-mw">
+      <div style="position:relative;">
+        <img class="card-photo" src="https://a0.muscache.com/im/pictures/hosting/Hosting-1291703679502586441/original/e739485c-684f-43f8-be2f-367fee1686f3.jpeg?im_w=720" alt="Marie's Whispering Swan">
+        <span class="option-pill">Option 3</span>
+      </div>
+      <div class="card-header">
+        <div class="card-badges">
+          <span class="badge badge-green">Pets allowed</span>
+        </div>
+        <p class="card-location">Yarmouth, MA</p>
+        <p class="card-name">Marie's Whispering Swan</p>
+        <p class="card-rating">⭐ 5.0 · 3 reviews</p>
+      </div>
+      <div class="card-body">
+        <p class="card-specs">3 bedrooms · 1.5 baths · 7 guests · Entire home</p>
+        <div class="card-tags">
+          <span class="tag">🐾 Pets allowed</span>
+          <span class="tag">🌊 Near Swan Pond & Seagull Beach</span>
+          <span class="tag">🍳 Full kitchen</span>
+          <span class="tag">🏡 Kids bikes & toys</span>
+          <span class="tag">🔑 Self check-in</span>
+        </div>
+        <div class="card-price">
+          <div class="price-row"><span>Per family</span><span class="price-val" id="mw-pfam">$485</span></div>
+          <div class="price-row"><span>Per night / family</span><span class="price-val" id="mw-pnight">$243</span></div>
+          <div class="price-total" id="mw-ptotal">$970 total for 2 nights · split 2 ways</div>
+        </div>
+        <div id="mw-unavail" style="display:none;" class="unavail-notice"></div>
+        <div class="card-actions">
+          <p class="vote-cta">💬 Like this one? Text the group chat!</p>
+          <div class="card-footer">
+            <a href="https://www.airbnb.com/rooms/1291703679502586441" target="_blank" class="btn-book">View on Airbnb →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Dog Friendly Cottage · $671/fam -->
+    <div class="card" id="card-dc">
+      <div style="position:relative;">
+        <img class="card-photo" src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-1442005255821207503/original/7e432053-2f25-4cc4-a206-0be4ae5842c6.jpeg?im_w=720" alt="Dog Friendly Cottage with Patio">
+        <span class="option-pill">Option 4</span>
+      </div>
+      <div class="card-header">
+        <div class="card-badges">
+          <span class="badge badge-green">🐾 Dog friendly</span>
+        </div>
+        <p class="card-location">Yarmouth, MA</p>
+        <p class="card-name">Dog Friendly Cottage with Patio</p>
+        <p class="card-rating">⭐ Yarmouth, MA</p>
       </div>
       <div class="card-body">
         <p class="card-specs">3 bedrooms · 2 baths · 6 guests · Entire home</p>
         <div class="card-tags">
           <span class="tag tag-dog">🐾 Dog friendly</span>
-          <span class="tag">🔥 Firepit</span>
-          <span class="tag">🍖 BBQ patio</span>
-          <span class="tag">❄️ Central AC</span>
-          <span class="tag">🌊 Near Seagull Beach</span>
-          <span class="tag">🛍️ 3.5 mi to Hyannis</span>
+          <span class="tag">🌿 Private patio</span>
+          <span class="tag">🌊 Near beach & town</span>
+          <span class="tag">🍳 Full kitchen</span>
         </div>
         <div class="card-price">
-          <div class="price-row"><span>Per family</span><span class="price-val" id="ya-pfam">$718</span></div>
-          <div class="price-row"><span>Per night / family</span><span class="price-val" id="ya-pnight">$359</span></div>
-          <div class="price-total" id="ya-ptotal">$1,436 total for 2 nights · split 2 ways</div>
+          <div class="price-row"><span>Per family</span><span class="price-val" id="dc-pfam">$671</span></div>
+          <div class="price-row"><span>Per night / family</span><span class="price-val" id="dc-pnight">$335</span></div>
+          <div class="price-total" id="dc-ptotal">$1,341 total for 2 nights · split 2 ways</div>
         </div>
-        <div id="ya-unavail" style="display:none;" class="unavail-notice"></div>
+        <div id="dc-unavail" style="display:none;" class="unavail-notice"></div>
         <div class="card-actions">
           <p class="vote-cta">💬 Like this one? Text the group chat!</p>
           <div class="card-footer">
@@ -638,185 +708,77 @@
       </div>
     </div>
 
-    <!-- 3. Cape Cod Family Vacation Home -->
-    <div class="card" id="card-fv">
+    <!-- 5. Modern Cape Home · $710/fam -->
+    <div class="card" id="card-mc">
       <div style="position:relative;">
-        <img class="card-photo" src="https://a0.muscache.com/im/pictures/8b7c00e4-c697-4f6f-9496-b9794720e25f.jpg?im_w=720" alt="Cape Cod Family Vacation Home">
-        <span class="option-pill">Option 3</span>
-      </div>
-      <div class="card-header">
-        <div class="card-badges">
-          <span class="badge badge-red">⭐ Top rated</span>
-        </div>
-        <p class="card-location">Dennis, MA</p>
-        <p class="card-name">Cape Cod Family Vacation Home</p>
-        <p class="card-rating">⭐ 4.97 · 64 reviews</p>
-      </div>
-      <div class="card-body">
-        <p class="card-specs">4 bedrooms · 1.5 baths · 8 guests · Entire home</p>
-        <div class="card-tags">
-          <span class="tag">🔥 Firepit</span>
-          <span class="tag">🚴 Near rail trail</span>
-          <span class="tag">🌊 7 min to beach</span>
-          <span class="tag">🍳 Full kitchen</span>
-          <span class="tag tag-warn">🐾 Pet policy TBD</span>
-        </div>
-        <div class="card-price">
-          <div class="price-row"><span>Per family</span><span class="price-val" id="fv-pfam">$739</span></div>
-          <div class="price-row"><span>Per night / family</span><span class="price-val" id="fv-pnight">$370</span></div>
-          <div class="price-total" id="fv-ptotal">$1,478 total for 2 nights · split 2 ways</div>
-        </div>
-        <div id="fv-unavail" style="display:none;" class="unavail-notice"></div>
-        <div class="card-actions">
-          <p class="vote-cta">💬 Like this one? Text the group chat!</p>
-          <div class="card-footer">
-            <a href="https://www.airbnb.com/rooms/10610406" target="_blank" class="btn-book">View on Airbnb →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 4. Time & Tide -->
-    <div class="card" id="card-tt">
-      <div style="position:relative;">
-        <img class="card-photo" src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-600580733613962388/original/855a7bc4-0e5f-4330-904e-68edcfa3af64.jpeg?im_w=720" alt="Time &amp; Tide">
-        <span class="option-pill">Option 4</span>
-      </div>
-      <div class="card-header">
-        <p class="card-location">Yarmouth, MA</p>
-        <p class="card-name">Time &amp; Tide</p>
-        <p class="card-rating">⭐ 4.47 · 34 reviews</p>
-      </div>
-      <div class="card-body">
-        <p class="card-specs">3 bedrooms · 2 baths · 6 guests · Entire home</p>
-        <div class="card-tags">
-          <span class="tag tag-dog">🐾 Dog OK (+$45/night)</span>
-          <span class="tag">🚣 2 kayaks included</span>
-          <span class="tag">🔥 Firepit</span>
-          <span class="tag">🏖️ 3 min to private beach</span>
-          <span class="tag">🍖 Gas grill</span>
-        </div>
-        <div class="card-price">
-          <div class="price-row"><span>Per family</span><span class="price-val" id="tt-pfam">$745</span></div>
-          <div class="price-row"><span>Per night / family</span><span class="price-val" id="tt-pnight">$373</span></div>
-          <div class="price-total" id="tt-ptotal">$1,489 total for 2 nights · split 2 ways</div>
-        </div>
-        <div id="tt-unavail" style="display:none;" class="unavail-notice"></div>
-        <div class="card-actions">
-          <p class="vote-cta">💬 Like this one? Text the group chat!</p>
-          <div class="card-footer">
-            <a href="https://www.airbnb.com/rooms/600580733613962388" target="_blank" class="btn-book">View on Airbnb →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 5. The Salty Doors -->
-    <div class="card" id="card-sd">
-      <div style="position:relative;">
-        <img class="card-photo" src="https://a0.muscache.com/im/pictures/hosting/Hosting-1096207857239256683/original/b2b04ec4-0aaa-4855-a06f-4eaab0ebced0.jpeg?im_w=720" alt="The Salty Doors">
+        <img class="card-photo" src="https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6NjY0NzA5NTgwNDkwNDk1NTk1/original/a0001c85-6082-455f-8c36-86d0e44174b1.jpeg?im_w=720" alt="Modern Cape Home">
         <span class="option-pill">Option 5</span>
-      </div>
-      <div class="card-header">
-        <div class="card-badges">
-          <span class="badge badge-red">Top pick</span>
-          <span class="badge badge-peach">4.97 · 77 reviews</span>
-        </div>
-        <p class="card-location">Brewster, MA</p>
-        <p class="card-name">The Salty Doors</p>
-        <p class="card-rating">⭐ 4.97 · 77 reviews · Guest favorite</p>
-      </div>
-      <div class="card-body">
-        <p class="card-specs">4 bedrooms · 3 baths · 8 guests (max 6 adults) · Entire home</p>
-        <div class="card-tags">
-          <span class="tag tag-dog">🐾 Dog OK (+$30/night)</span>
-          <span class="tag">🛏️ 2 king beds</span>
-          <span class="tag">🔥 Outdoor firepit</span>
-          <span class="tag">🚴 Near rail trail</span>
-          <span class="tag">🏖️ Near Paine's Creek Beach</span>
-          <span class="tag">🛁 3 full baths</span>
-        </div>
-        <div class="card-price">
-          <div class="price-row"><span>Per family</span><span class="price-val" id="sd-pfam">$916</span></div>
-          <div class="price-row"><span>Per night / family</span><span class="price-val" id="sd-pnight">$458</span></div>
-          <div class="price-total" id="sd-ptotal">$1,832 total for 2 nights · split 2 ways</div>
-        </div>
-        <div class="card-actions">
-          <p class="vote-cta">💬 Like this one? Text the group chat!</p>
-          <div class="card-footer">
-            <a href="https://www.airbnb.com/rooms/1096207857239256683" target="_blank" class="btn-book">View on Airbnb →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 6. Sailor's Spirit -->
-    <div class="card" id="card-ss">
-      <div style="position:relative;">
-        <img class="card-photo" src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-762263304974677398/original/e6f9f3e9-cd00-4af1-bf37-f0873155a97e.jpeg?im_w=720" alt="Sailor's Spirit">
-        <span class="option-pill">Option 6</span>
-      </div>
-      <div class="card-header">
-        <p class="card-location">Yarmouth, MA</p>
-        <p class="card-name">Sailor's Spirit</p>
-        <p class="card-rating">⭐ 4.67 · 30 reviews</p>
-      </div>
-      <div class="card-body">
-        <p class="card-specs">3 bedrooms · 2 baths · 7 guests · Entire home</p>
-        <div class="card-tags">
-          <span class="tag tag-dog">🐾 Dog OK (+$45/night)</span>
-          <span class="tag">🏖️ 3 min walk to beach</span>
-          <span class="tag">🍖 Propane grill</span>
-          <span class="tag">🏡 Large yard</span>
-          <span class="tag">🚿 Outdoor shower</span>
-        </div>
-        <div class="card-price">
-          <div class="price-row"><span>Per family</span><span class="price-val" id="ss-pfam">$994</span></div>
-          <div class="price-row"><span>Per night / family</span><span class="price-val" id="ss-pnight">$497</span></div>
-          <div class="price-total" id="ss-ptotal">$1,987 total for 2 nights · split 2 ways</div>
-        </div>
-        <div id="ss-unavail" style="display:none;" class="unavail-notice"></div>
-        <div class="card-actions">
-          <p class="vote-cta">💬 Like this one? Text the group chat!</p>
-          <div class="card-footer">
-            <a href="https://www.airbnb.com/rooms/762263304974677398" target="_blank" class="btn-book">View on Airbnb →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 7. Sunroom + Spacious Deck -->
-    <div class="card" id="card-su">
-      <div style="position:relative;">
-        <img class="card-photo" src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-1040457455666110587/original/ee0fcdb9-dd15-4bc1-9462-3da206980f29.jpeg?im_w=720" alt="Sunroom + Spacious Deck">
-        <span class="option-pill">Option 7</span>
       </div>
       <div class="card-header">
         <div class="card-badges">
           <span class="badge badge-green">Rare find</span>
         </div>
         <p class="card-location">Dennis, MA</p>
-        <p class="card-name">Sunroom + Spacious Deck</p>
-        <p class="card-rating">⭐ 4.92 · 12 reviews</p>
+        <p class="card-name">Modern Cape Home w/ Firepit & EV</p>
+        <p class="card-rating">⭐ Dennis, MA · Rare find</p>
+      </div>
+      <div class="card-body">
+        <p class="card-specs">2 bedrooms · 2 baths · 6 guests · Entire home</p>
+        <div class="card-tags">
+          <span class="tag">🔥 Firepit</span>
+          <span class="tag">⚡ EV charger</span>
+          <span class="tag">🏖️ Near beaches</span>
+          <span class="tag">🆕 Modern interiors</span>
+        </div>
+        <div class="card-price">
+          <div class="price-row"><span>Per family</span><span class="price-val" id="mc-pfam">$710</span></div>
+          <div class="price-row"><span>Per night / family</span><span class="price-val" id="mc-pnight">$355</span></div>
+          <div class="price-total" id="mc-ptotal">$1,419 total for 2 nights · split 2 ways</div>
+        </div>
+        <div id="mc-unavail" style="display:none;" class="unavail-notice"></div>
+        <div class="card-actions">
+          <p class="vote-cta">💬 Like this one? Text the group chat!</p>
+          <div class="card-footer">
+            <a href="https://www.airbnb.com/rooms/664709580490495595" target="_blank" class="btn-book">View on Airbnb →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Pond View Home · $767/fam -->
+    <div class="card" id="card-pv">
+      <div style="position:relative;">
+        <img class="card-photo" src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-1462450396802990961/original/d1091294-e099-4a99-8c2a-5f7a63d83481.jpeg?im_w=720" alt="Pond View Home">
+        <span class="option-pill">Option 6</span>
+      </div>
+      <div class="card-header">
+        <div class="card-badges">
+          <span class="badge badge-red">Top pick</span>
+          <span class="badge badge-green">Guest favorite</span>
+        </div>
+        <p class="card-location">Dennis, MA</p>
+        <p class="card-name">Pond View Home w/ Sunroom & Kayak</p>
+        <p class="card-rating">⭐ 5.0 · 9 reviews · Guest favorite</p>
       </div>
       <div class="card-body">
         <p class="card-specs">3 bedrooms · 2 baths · 8 guests · Entire home</p>
         <div class="card-tags">
+          <span class="tag">🏞️ Pond views</span>
+          <span class="tag">🚣 Kayak included</span>
           <span class="tag">🌅 Sunroom</span>
-          <span class="tag">🏖️ 8 min to Mayflower Beach</span>
-          <span class="tag">🍳 Full kitchen</span>
-          <span class="tag tag-warn">🐾 Pet policy TBD</span>
+          <span class="tag">❄️ AC</span>
+          <span class="tag">🏖️ Near town & beaches</span>
         </div>
         <div class="card-price">
-          <div class="price-row"><span>Per family</span><span class="price-val" id="su-pfam">$1,046</span></div>
-          <div class="price-row"><span>Per night / family</span><span class="price-val" id="su-pnight">$523</span></div>
-          <div class="price-total" id="su-ptotal">$2,092 total for 2 nights · split 2 ways</div>
+          <div class="price-row"><span>Per family</span><span class="price-val" id="pv-pfam">$767</span></div>
+          <div class="price-row"><span>Per night / family</span><span class="price-val" id="pv-pnight">$384</span></div>
+          <div class="price-total" id="pv-ptotal">$1,534 total for 2 nights · split 2 ways</div>
         </div>
-        <div id="su-unavail" style="display:none;" class="unavail-notice"></div>
+        <div id="pv-unavail" style="display:none;" class="unavail-notice"></div>
         <div class="card-actions">
           <p class="vote-cta">💬 Like this one? Text the group chat!</p>
           <div class="card-footer">
-            <a href="https://www.airbnb.com/rooms/1040457455666110587" target="_blank" class="btn-book">View on Airbnb →</a>
+            <a href="https://www.airbnb.com/rooms/1462450396802990961" target="_blank" class="btn-book">View on Airbnb →</a>
           </div>
         </div>
       </div>
@@ -825,7 +787,7 @@
   </div><!-- /listings-grid -->
 
   <p style="font-size:11px; color:var(--light); margin-top:20px; line-height:1.7;">
-    * Prices are pre-tax Airbnb totals for Jul 2–4, 2026. Airbnb service fees &amp; taxes (~14–18%) not included. Dog fees calculated at 2 nights where applicable.
+    * Prices are pre-tax Airbnb totals for Sept 3–5, 2026. Airbnb service fees &amp; taxes (~14–18%) not included. Dog fees calculated at 2 nights where applicable.
   </p>
 </div>
 
@@ -897,7 +859,14 @@
     <div class="activity-card">
       <span class="activity-icon">🏖️</span>
       <p class="activity-name">Mayflower Beach</p>
-      <p class="activity-detail"><a href="https://www.capecod.com/mayflower-beach/" target="_blank" style="color:var(--cherry);font-weight:600;">Mayflower Beach</a> is one of the Cape's most beautiful bayside beaches in Dennis — calm, shallow water that's perfect for toddlers. Closest listing: <strong>Option 7 · Sunroom + Spacious Deck</strong> is just 8 min away.</p>
+      <p class="activity-detail"><a href="https://www.capecod.com/mayflower-beach/" target="_blank" style="color:var(--cherry);font-weight:600;">Mayflower Beach</a> is one of the Cape's most beautiful bayside beaches in Dennis — calm, shallow water, stunning tidal flats, and gorgeous sunset views. Perfect for toddlers. Closest to <strong>Options 1, 5 & 6</strong> (Dennis listings).</p>
+      <span class="activity-tag">Beach day</span>
+    </div>
+
+    <div class="activity-card">
+      <span class="activity-icon">🌊</span>
+      <p class="activity-name">Seagull Beach</p>
+      <p class="activity-detail">A wide, classic Atlantic-facing beach in West Yarmouth — known for its big waves, long sandy stretch, and lively summer energy. Great for older kids and adults who want a bit more action in the water. Closest to <strong>Options 2, 3 & 4</strong> (Yarmouth listings) — Option 3 · Marie's Whispering Swan is just minutes away.</p>
       <span class="activity-tag">Beach day</span>
     </div>
 
@@ -932,7 +901,7 @@
     <div style="border:1px solid var(--border);border-radius:16px;overflow:hidden;">
       <div style="background:var(--navy);padding:18px 20px;">
         <p style="font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:4px;">Day 1</p>
-        <p style="font-size:16px;font-weight:700;color:#fff;margin-bottom:2px;">Thursday, July 2</p>
+        <p style="font-size:16px;font-weight:700;color:#fff;margin-bottom:2px;">Thursday, Sept 3</p>
         <p style="font-size:11px;color:var(--peach);font-weight:500;">Arrival Day</p>
       </div>
       <div style="padding:18px 20px;display:flex;flex-direction:column;gap:14px;">
@@ -969,7 +938,7 @@
     <div style="border:1px solid var(--border);border-radius:16px;overflow:hidden;">
       <div style="background:var(--navy);padding:18px 20px;">
         <p style="font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:4px;">Day 2</p>
-        <p style="font-size:16px;font-weight:700;color:#fff;margin-bottom:2px;">Friday, July 3</p>
+        <p style="font-size:16px;font-weight:700;color:#fff;margin-bottom:2px;">Friday, Sept 4</p>
         <p style="font-size:11px;color:var(--peach);font-weight:500;">Adventure Day ⛅ weather permitting</p>
       </div>
       <div style="padding:18px 20px;display:flex;flex-direction:column;gap:14px;">
@@ -1024,7 +993,7 @@
     <div style="border:1px solid var(--border);border-radius:16px;overflow:hidden;">
       <div style="background:var(--cherry);padding:18px 20px;">
         <p style="font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:4px;">Day 3</p>
-        <p style="font-size:16px;font-weight:700;color:#fff;margin-bottom:2px;">Saturday, July 4th 🎆</p>
+        <p style="font-size:16px;font-weight:700;color:#fff;margin-bottom:2px;">Saturday, Sept 5</p>
         <p style="font-size:11px;color:rgba(255,255,255,0.8);font-weight:500;">Independence Day ⛅ weather permitting</p>
       </div>
       <div style="padding:18px 20px;display:flex;flex-direction:column;gap:14px;">
@@ -1104,27 +1073,26 @@
 <footer>
   <p class="footer-logo">Pack <span>&amp;</span> Play</p>
   <p class="footer-sub">Travel Planning</p>
-  <p class="footer-note">Cape Cod · July 4th Weekend 2026 · Questions? Reach out to Amanda.</p>
+  <p class="footer-note">Cape Cod · Labor Day Weekend 2026 · Questions? Reach out to Amanda.</p>
 </footer>
 
 <script>
   // ── PRICING DATA ──
   // hide: true in option b = card hidden when showing 3-family view (too tight)
+  // 2 families = 4 adults + 2 toddlers (6 people) · 3 families = 6 adults + 2 toddlers (8 people)
   var data = {
-    h:  { a: { total: 1113, dog: 0, split: 2, avail: true,  warn: '',    hide: false },
-           b: { total: 1113, dog: 0, split: 3, avail: true,  warn: '⚠️ 6 guests max — very tight for 3 families. 1 bath.', hide: true } },
-    ya: { a: { total: 1436, dog: 0, split: 2, avail: true,  warn: '',    hide: false },
-           b: { total: 1436, dog: 0, split: 3, avail: true,  warn: '⚠️ 6 guests max — tight for 6 adults + 2 toddlers', hide: true } },
-    fv: { a: { total: 1478, dog: 0, split: 2, avail: true,  warn: '',    hide: false },
-           b: { total: 1478, dog: 0, split: 3, avail: true,  warn: '⚠️ Confirm pet policy with host before booking', hide: false } },
-    tt: { a: { total: 1489, dog: 0, split: 2, avail: true,  warn: '',    hide: false },
-           b: { total: 1489, dog: 0, split: 3, avail: false, warn: '❌ 6 guests max — not enough room for 3 families', hide: true } },
-    sd: { a: { total: 1832, dog: 0,  split: 2, avail: true, warn: '',    hide: false },
-           b: { total: 1832, dog: 60, split: 3, avail: true, warn: '',    hide: false } },
-    ss: { a: { total: 1987, dog: 0,  split: 2, avail: true, warn: '',    hide: false },
-           b: { total: 1987, dog: 90, split: 3, avail: true, warn: '⚠️ 7 guest max — tight for 6 adults + 2 toddlers', hide: true } },
-    su: { a: { total: 2092, dog: 0, split: 2, avail: true,  warn: '',    hide: false },
-           b: { total: 2092, dog: 0, split: 3, avail: true,  warn: '⚠️ Confirm pet policy with host before booking', hide: false } }
+    mw: { a: { total:  970, dog: 0, split: 2, avail: true, warn: '',                                                              hide: false },
+           b: { total:  970, dog: 0, split: 3, avail: true, warn: '⚠️ 7 guest max — tight but possible for 3 families',            hide: false } },
+    cc: { a: { total:  822, dog: 0, split: 2, avail: true, warn: '',                                                              hide: false },
+           b: { total:  822, dog: 0, split: 3, avail: true, warn: '⚠️ 6 guests max — too tight for 3 families',                    hide: true  } },
+    fb: { a: { total:  742, dog: 0, split: 2, avail: true, warn: '',                                                              hide: false },
+           b: { total:  742, dog: 0, split: 3, avail: true, warn: '⚠️ 6 guests max — too tight for 3 families',                    hide: true  } },
+    dc: { a: { total: 1341, dog: 0, split: 2, avail: true, warn: '',                                                              hide: false },
+           b: { total: 1341, dog: 0, split: 3, avail: true, warn: '⚠️ 6 guests max — too tight for 3 families',                    hide: true  } },
+    pv: { a: { total: 1534, dog: 0, split: 2, avail: true, warn: '',                                                              hide: false },
+           b: { total: 1534, dog: 0, split: 3, avail: true, warn: '',                                                              hide: false } },
+    mc: { a: { total: 1419, dog: 0, split: 2, avail: true, warn: '',                                                              hide: false },
+           b: { total: 1419, dog: 0, split: 3, avail: true, warn: '⚠️ 6 guests max — too tight for 3 families',                    hide: true  } }
   };
 
   var currentOpt = 'a';
@@ -1198,13 +1166,12 @@
 <script>
   // ── MAP ──
   var mapListings = [
-    { id: 'h',  lat: 41.7028, lng: -70.2367, name: "Heather's Cottage",            town: "Yarmouth",      price: "$557/fam",   url: "https://www.airbnb.com/rooms/33245821" },
-    { id: 'ya', lat: 41.6538, lng: -70.2511, name: "The Yarmouth Anchor",           town: "West Yarmouth", price: "$718/fam",   url: "https://www.airbnb.com/rooms/1442005255821207503" },
-    { id: 'fv', lat: 41.7358, lng: -70.2012, name: "Cape Cod Family Vacation Home", town: "Dennis",        price: "$739/fam",   url: "https://www.airbnb.com/rooms/10610406" },
-    { id: 'tt', lat: 41.6962, lng: -70.2433, name: "Time & Tide",                   town: "Yarmouth",      price: "$745/fam",   url: "https://www.airbnb.com/rooms/600580733613962388" },
-    { id: 'sd', lat: 41.7648, lng: -70.0877, name: "The Salty Doors",               town: "Brewster",      price: "$916/fam",   url: "https://www.airbnb.com/rooms/1096207857239256683" },
-    { id: 'ss', lat: 41.6601, lng: -70.2339, name: "Sailor's Spirit",               town: "Yarmouth",      price: "$994/fam",   url: "https://www.airbnb.com/rooms/762263304974677398" },
-    { id: 'su', lat: 41.7302, lng: -70.1898, name: "Sunroom + Spacious Deck",       town: "Dennis",        price: "$1,046/fam", url: "https://www.airbnb.com/rooms/1040457455666110587" },
+    { id: 'mw', lat: 41.6580, lng: -70.2280, name: "Marie's Whispering Swan",            town: "Yarmouth",  price: "$485/fam", url: "https://www.airbnb.com/rooms/1291703679502586441" },
+    { id: 'cc', lat: 41.6540, lng: -70.2350, name: "Colorful Coastal Cottage",           town: "Yarmouth",  price: "$411/fam", url: "https://www.airbnb.com/rooms/1090478277082572803" },
+    { id: 'fb', lat: 41.7200, lng: -70.1950, name: "Family Beach Retreat",               town: "Dennis",    price: "$371/fam", url: "https://www.airbnb.com/rooms/1672640168005780707" },
+    { id: 'dc', lat: 41.6520, lng: -70.2450, name: "Dog Friendly Cottage with Patio",    town: "Yarmouth",  price: "$671/fam", url: "https://www.airbnb.com/rooms/1442005255821207503" },
+    { id: 'pv', lat: 41.7300, lng: -70.2100, name: "Pond View Home w/ Sunroom & Kayak",  town: "Dennis",    price: "$767/fam", url: "https://www.airbnb.com/rooms/1462450396802990961" },
+    { id: 'mc', lat: 41.7100, lng: -70.1900, name: "Modern Cape Home w/ Firepit & EV",   town: "Dennis",    price: "$710/fam", url: "https://www.airbnb.com/rooms/664709580490495595" },
   ];
 
   var mapRestaurants = [
@@ -1394,7 +1361,7 @@
 ">
   <p style="font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:24px;">Pack &amp; Play · Trip Planning</p>
   <h1 style="font-size:clamp(36px,8vw,64px);font-weight:700;color:#fff;letter-spacing:-2px;margin-bottom:8px;text-align:center;">The Great Cape Escape</h1>
-  <p style="font-size:13px;font-weight:500;letter-spacing:3px;color:#FF9F6B;text-transform:uppercase;margin-bottom:40px;">July 2 – 4, 2026 · Cape Cod, MA</p>
+  <p style="font-size:13px;font-weight:500;letter-spacing:3px;color:#FF9F6B;text-transform:uppercase;margin-bottom:40px;">Sept 3 – 5, 2026 · Cape Cod, MA</p>
 
   <div style="width:100%;max-width:320px;">
     <input id="pw-input" type="password" placeholder="Enter password"
@@ -1418,7 +1385,7 @@
 
   function checkPw() {
     var input = document.getElementById('pw-input').value;
-    if (input === 'CapeEscape2026') {
+    if (input === 'greatcape') {
       sessionStorage.setItem('cc-auth', '1');
       var gate = document.getElementById('pw-gate');
       gate.style.transition = 'opacity 0.4s';
